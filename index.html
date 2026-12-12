@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Couch for Two</title>
+<meta name="theme-color" content="#0A1021">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Couch">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--ink:#ffffff;--mut:#94a3b8;--card:#141c2e;--line:#22304a;--vio:#3b82f6;--hot:#818cf8;--sun:#93c5fd;--red:#f87171;--dk:#0b1220;--k:#f472b6;--s:#22d3ee;--hd:'Unbounded',system-ui,sans-serif;--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(110px + var(--sb))}
+h1,h2,h3{font-family:var(--hd);line-height:1.05;margin:0}
+h2{font-size:clamp(20px,3.4vw,26px);font-weight:800}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+img{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{background:var(--bg);color:#fff;padding-top:var(--st);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;padding-block:14px}
+.logo{font:800 21px/1 var(--hd);display:flex;align-items:center;gap:10px;flex:1}
+.logo img{width:38px;height:38px;border-radius:11px}
+.iconbtn{width:44px;height:44px;border-radius:50%;background:var(--card);color:#fff;display:grid;place-items:center}
+.iconbtn svg{width:22px;height:22px}
+.me{display:flex;align-items:center;gap:8px;background:var(--card);padding:6px 14px 6px 6px;border-radius:99px;min-height:44px;font-weight:700;color:#fff}
+.av{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;font:800 14px/1 var(--hd);color:#fff;flex:none}
+.av.k{background:var(--k)}.av.s{background:var(--s)}.av.both{background:linear-gradient(90deg,var(--k) 50%,var(--s) 50%)}
+.sync{font-size:12px;opacity:.85}
+
+.hero{background:radial-gradient(120% 80% at 80% 0%,rgba(59,130,246,.28),transparent 60%),var(--bg);color:#fff;padding:18px 0 26px}
+.hero .wrap{display:grid;gap:16px}
+.hi{font-size:clamp(28px,6vw,48px);font-weight:800}
+.hi em{font-style:normal;color:#60a5fa}
+.next{position:relative;border-radius:22px;border:1px solid var(--line);overflow:hidden;min-height:230px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px;padding:22px;color:#fff;width:100%;text-align:left;background:linear-gradient(transparent 20%,rgba(0,0,0,.7)),var(--bgimg,linear-gradient(130deg,var(--a,#ff4f6d),var(--b,#ffd23f)));background-size:cover;background-position:center;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)}
+.next .lab{font-size:14px;font-weight:700;background:rgba(0,0,0,.35);padding:4px 10px;border-radius:99px;width:max-content;max-width:100%}
+.next h3{font:400 clamp(34px,7.5vw,68px)/.92 Anton,Impact,sans-serif;text-transform:uppercase;margin:10px 0 6px;overflow-wrap:anywhere}
+.next p{margin:0;opacity:.95}
+.cd{text-align:center;background:rgba(0,0,0,.35);border-radius:18px;padding:12px 16px;backdrop-filter:blur(6px)}
+.cd b{display:block;font:800 clamp(32px,6vw,52px)/1 var(--hd)}
+.cd span{font-size:13px}
+.empty{padding:22px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+
+main{padding-top:26px}
+.sec{margin-bottom:34px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.sh small{color:var(--mut);font-size:14px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(140px,168px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.rail>*{scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:16px}
+.tile{position:relative;text-align:left;display:block;width:100%}
+.pst{position:relative;aspect-ratio:2/3;border-radius:16px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:12px;background:var(--pat),linear-gradient(transparent 45%,rgba(0,0,0,.42)),linear-gradient(150deg,var(--a),var(--b));box-shadow:0 10px 22px -12px rgba(0,0,0,.55);transition:transform .2s}
+.pst>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pst.img::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.75))}
+.pst>*:not(img){position:relative;z-index:1}
+.tile:hover .pst{transform:translateY(-3px) rotate(-.6deg)}
+.pg{position:absolute!important;right:-6px;top:-18px;font:400 150px/1 Anton,Impact,sans-serif;opacity:.16;font-style:normal;pointer-events:none}
+.pf{position:absolute!important;left:10px;top:10px;font-size:12px;font-weight:700;background:rgba(0,0,0,.4);padding:3px 8px;border-radius:99px;max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt{font:400 26px/.95 Anton,Impact,sans-serif;text-transform:uppercase;overflow-wrap:anywhere;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.pt.m{font-size:21px}.pt.l{font-size:17px}
+.pst.img .pt{display:none}
+.pm{font-size:12.5px;font-weight:700;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;border:2px solid #fff;display:inline-block}
+.dot.k{background:var(--k)}.dot.s{background:var(--s)}
+.new{position:absolute!important;left:10px;top:38px;background:#fff;color:var(--dk);font:800 11px/1 var(--hd);padding:5px 8px;border-radius:8px;transform:rotate(-4deg)}
+.tick{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--dk);display:grid;place-items:center;box-shadow:0 6px 14px -6px rgba(0,0,0,.6);transition:transform .15s;z-index:2}
+.tick:active{transform:scale(.86)}
+.tick svg{width:22px;height:22px}
+.tick.pop{animation:pop .45s}
+@keyframes pop{40%{transform:scale(1.35) rotate(-10deg);background:var(--vio);color:#fff}}
+.cap{font-size:13px;margin-top:6px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note{font-size:13px;color:var(--mut);margin-top:6px}
+
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center}
+.sc b{font:800 34px/1 var(--hd)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;border-radius:99px}
+.sc small{color:var(--mut);font-size:13px}
+
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + var(--sb));display:flex;gap:2px;background:rgba(20,28,46,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);padding:6px;border-radius:99px;box-shadow:0 14px 30px -12px rgba(0,0,0,.6);z-index:20;max-width:calc(100% - 20px)}
+.nav button{color:#94a3b8;font-weight:700;font-size:14px;min-height:46px;padding:0 15px;border-radius:99px;position:relative;white-space:nowrap}
+.nav button[aria-current=page]{background:var(--vio);color:#fff}
+.nav .bd{position:absolute;top:8px;right:7px;width:9px;height:9px;border-radius:50%;background:var(--k)}
+.fab{position:fixed;right:18px;bottom:calc(84px + var(--sb));width:58px;height:58px;border-radius:50%;background:var(--vio);color:#fff;font:800 30px/1 var(--hd);box-shadow:0 12px 26px -10px rgba(0,0,0,.6);z-index:19}
+@media(max-width:440px){.nav button{padding:0 10px;font-size:13px}}
+
+.ov{position:fixed;inset:0;background:rgba(18,10,31,.6);z-index:55;display:flex;align-items:flex-end;justify-content:center;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.ov[hidden]{display:none}
+.sheet{background:var(--bg);width:min(660px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:0 18px calc(24px + var(--sb));animation:up .25s ease-out;-webkit-overflow-scrolling:touch}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:24px}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.bk{margin:0 -18px 14px;height:170px;background:var(--bgimg,linear-gradient(130deg,var(--a),var(--b)));background-size:cover;background-position:center;position:relative}
+.bk::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,var(--bg))}
+.shd{display:flex;gap:14px;align-items:flex-end;margin:-90px 0 14px;position:relative;z-index:1}
+.shd .pst{width:100px;flex:none;padding:8px}.shd .pst .pt{font-size:15px}.shd .pg{font-size:80px}
+.shd h3{font-size:22px;margin-bottom:4px}
+.x{position:sticky;top:10px;float:right;margin:10px -6px 0 0;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:22px;z-index:3}
+.plain{padding-top:20px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.row h4{margin:0 0 10px;display:flex;align-items:center;gap:8px;font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px;padding:0 13px;border-radius:99px;border:1.5px solid var(--line);font-size:14px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--vio);color:#fff;border-color:var(--vio)}
+.step{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:700}
+.step button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);font-size:20px}
+label.f{display:block;font-size:14px;font-weight:700;margin:12px 0 6px}
+.t{width:100%;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+textarea.t{min-height:80px;resize:vertical}
+.btn{min-height:48px;padding:0 20px;border-radius:99px;background:var(--vio);color:#fff;font-weight:700}
+.btn.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn.sun{background:#fff;color:var(--dk)}
+.btn:disabled{opacity:.5}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.news{background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:#fff;border-radius:16px;padding:14px;margin-bottom:12px}
+.news b{font-family:var(--hd);font-size:14px}
+.ovw{font-size:15px;margin:0 0 14px}
+.res{display:grid;gap:8px;margin-top:10px}
+.res button{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px}
+.res img,.res .ph{width:46px;height:69px;border-radius:8px;object-fit:cover;background:var(--line)}
+.res small{color:var(--mut)}
+
+.picker{position:fixed;inset:0;z-index:50;background:radial-gradient(90% 70% at 50% 0%,rgba(59,130,246,.35),transparent 70%),var(--bg);color:#fff;display:grid;place-items:center;text-align:center;padding:24px}
+.picker[hidden]{display:none}
+.picker h2{font-size:clamp(28px,6vw,46px);margin-bottom:28px}
+.pp{display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+.pp button{display:grid;gap:10px;justify-items:center;color:#fff;font:700 18px/1 'DM Sans',sans-serif}
+.pp .av{width:110px;height:110px;font-size:40px;border-radius:30px;transition:transform .2s;box-shadow:0 16px 30px -14px rgba(0,0,0,.6)}
+.pp button:hover .av{transform:translateY(-6px) rotate(-3deg)}
+
+.tl{display:grid;gap:10px}
+.tr{display:grid;grid-template-columns:60px 54px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 14px 10px 10px;text-align:left;width:100%}
+.dt{text-align:center;line-height:1}
+.dt small{display:block;font-size:12px;font-weight:700;color:#60a5fa;text-transform:uppercase}
+.dt b{font:800 26px/1.05 var(--hd)}
+.tr .pst{padding:0;border-radius:10px}.tr .pg{font-size:54px;top:-6px;opacity:.35}.tr .pf,.tr .new,.tr .pt{display:none}
+.tr h3{font-size:15px;margin-bottom:3px}
+.tr p{margin:0;font-size:14px;color:var(--mut)}
+.chip{font-size:12.5px;font-weight:800;padding:6px 10px;border-radius:99px;background:var(--sun);color:var(--dk);white-space:nowrap}
+@media(max-width:560px){.tr{grid-template-columns:48px 46px minmax(0,1fr)}.tr .chip{grid-column:3;justify-self:start}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{min-height:42px;padding:0 15px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);font-weight:700;font-size:14px}
+.filters button[aria-pressed=true]{background:var(--vio);border-color:var(--vio);color:#fff}
+.search{width:100%;max-width:420px;font-size:16px;padding:12px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:calc(86px + var(--sb));transform:translateX(-50%);background:var(--dk);color:#fff;padding:12px 18px;border-radius:99px;font-weight:700;z-index:60;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);animation:up .2s;max-width:calc(100% - 30px);text-align:center}
+.cf{position:fixed;width:10px;height:14px;border-radius:3px;z-index:70;pointer-events:none;animation:fly .95s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+
+/* Us tab */
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.kp b{display:block;font:800 clamp(30px,5vw,42px)/1 var(--hd)}
+.kp span{font-size:14px;color:var(--mut)}
+.ins{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.ins li{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--vio);border-radius:14px;padding:14px 16px;font-size:16px}
+.ins li b{font-weight:700}
+.hb{display:grid;gap:10px}
+.hr{display:grid;grid-template-columns:110px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:14px}
+.hr .tw{display:flex;height:18px;border-radius:6px;overflow:hidden;background:var(--line)}
+.hr .tw i{display:block;height:100%}
+.hr span:last-child{text-align:right;color:var(--mut);font-size:13px}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-bottom:10px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.gcol{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.gcol h4{margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.cols{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:10px}
+.cols div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:12px;color:var(--mut)}
+.cols i{display:block;width:100%;max-width:46px;border-radius:8px 8px 3px 3px;background:var(--vio);min-height:3px}
+.cols b{font-size:13px;color:var(--ink)}
+.attr{font-size:12px;color:var(--mut);text-align:center;padding:20px 0}
+.taste{background:linear-gradient(135deg,#172554,#1e3a8a);border:1px solid #1e40af;border-radius:20px;padding:18px;margin-bottom:18px}
+.taste h3{font-size:18px;margin-bottom:10px}
+.tg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.tg span{background:rgba(255,255,255,.12);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600}
+.tg span b{color:#93c5fd;margin-left:6px}
+.taste p{margin:8px 0 0;color:#cbd5e1;font-size:14px}
+.mfy{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.mc{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.mc .pst{padding:0;border-radius:12px}.mc .pf,.mc .pt{display:none}
+.mc h3{font-size:16px;margin:2px 0 4px;line-height:1.25}
+.match{display:inline-block;font:800 13px/1 var(--hd);color:#0b1220;background:#93c5fd;border-radius:8px;padding:5px 8px}
+.mc ul{margin:8px 0 0;padding:0 0 0 18px;font-size:13.5px;color:#cbd5e1}
+.mc li{margin-bottom:3px}
+.mc .acts{margin-top:10px;gap:8px}.mc .acts .btn{min-height:40px;padding:0 14px;font-size:14px}
+.mc small{color:var(--mut)}
+.eps{display:grid;gap:10px}
+.ep{display:grid;grid-template-columns:128px minmax(0,1fr) 44px;gap:12px;align-items:start;padding:8px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.ep img,.ep .ph{width:128px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--line);display:block}
+.ep b{display:block;font-size:15px;line-height:1.3}.ep small{color:var(--mut);font-size:13px}
+.ep p{margin:4px 0 0;font-size:14px;color:#cbd5e1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ep.seen{opacity:.55}
+.epc{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:var(--mut)}.epc svg{width:20px;height:20px}
+.epc[aria-pressed=true]{background:var(--vio);border-color:var(--vio);color:#fff}
+.soon{font-size:12px;color:#60a5fa;font-weight:700;text-align:center;padding-top:12px}
+.seg.sc2{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.seg.sc2 button{flex:none}
+details.setup summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.stp{border-top:1px solid var(--line);padding:12px 0}
+.stp b{display:block;margin-bottom:4px}
+.keys{font:13px/1.4 ui-monospace,Menlo,monospace;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+@media(max-width:480px){.ep{grid-template-columns:96px minmax(0,1fr) 44px}.ep img,.ep .ph{width:96px}}
+
+/* ===== Blue Hour ===== */
+:root{--bg:#0A1021;--card:#121D34;--line:#405278;--line2:rgba(64,82,120,.6);--ink:#F5F7FF;--mut:#BFCBE2;--vio:#9EF6D0;--hot:#B5BEFF;--sun:#C7CDFF;--red:#FFA69D;--dk:#0A1021;--k:#DCACED;--s:#9CCFFF;--tg:#9EF6D0;--hd:'Manrope',system-ui,sans-serif}
+h1,h2,h3{font-weight:700;letter-spacing:-.015em}
+h2{font-weight:700}
+.top{background:var(--bg);border-bottom:1px solid var(--line2)}
+.logo{font-weight:800}
+.iconbtn,.me{background:var(--card);border:1px solid var(--line2)}
+.av{color:var(--dk)}.av.both{background:var(--tg)}
+.hero{background:linear-gradient(180deg,rgba(10,16,33,.25) 0%,rgba(10,16,33,.5) 45%,var(--bg) 97%),var(--hbg,radial-gradient(110% 90% at 78% 0%,#25386a 0%,#15214180 45%,var(--bg) 80%));background-size:cover;background-position:center 30%;padding:30px 0 30px;min-height:min(64vh,540px);display:flex;align-items:flex-end}
+.hero .wrap{width:100%;gap:22px}
+.hi{font-weight:800;letter-spacing:-.025em;text-shadow:0 2px 22px rgba(10,16,33,.7)}
+.hi em{color:var(--tg)}.hi em.k{color:var(--k)}.hi em.s{color:var(--s)}
+.next{background:none;border:0;box-shadow:none;padding:0;min-height:0;overflow:visible;gap:20px}
+.next .lab{background:rgba(10,16,33,.6);border:1px solid var(--line2);border-radius:24px;padding:5px 12px}
+.next h3{font:800 clamp(32px,6.5vw,58px)/1.02 var(--hd);text-transform:none;letter-spacing:-.025em;text-shadow:0 2px 22px rgba(10,16,33,.75)}
+.next p{color:var(--ink)}
+.cd{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;display:grid;justify-items:center;gap:8px}
+.cd b{font:800 clamp(84px,16vw,150px)/.82 var(--hd);color:transparent;-webkit-text-stroke:2px var(--hot);letter-spacing:-.05em}
+.cd span{background:var(--sun);color:var(--dk);font-weight:700;font-size:14px;padding:6px 12px;border-radius:24px;white-space:nowrap}
+.empty{border-radius:14px;background:rgba(18,29,52,.85);border:1px solid var(--line2)}
+.pst{border-radius:12px;background:var(--pat),linear-gradient(transparent 45%,rgba(10,16,33,.6)),linear-gradient(150deg,var(--a),var(--b))}
+.pst.img::after{background:linear-gradient(transparent 48%,rgba(10,16,33,.88))}
+.pg{font:800 150px/1 var(--hd);color:var(--hot);opacity:.25}
+.pt{font:800 22px/1.05 var(--hd);text-transform:none;letter-spacing:-.015em}.pt.m{font-size:18px}.pt.l{font-size:15px}
+.pf{background:rgba(10,16,33,.65);border-radius:24px}
+.dot{border-color:var(--bg)}
+.new{background:var(--sun);color:var(--dk);border-radius:8px}
+.tick{width:48px;height:48px;background:rgba(10,16,33,.6);color:var(--vio);border:2px solid var(--vio);box-shadow:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@keyframes pop{40%{transform:scale(1.18);background:var(--vio);color:var(--dk)}}
+.sc,.row,.kp,.gcol,.tr,.mc,.ins li,.res button{border-radius:14px;border:1px solid var(--line2)}
+.ins li{border-left:4px solid var(--vio)}
+.nav{background:rgba(18,29,52,.94);border:1px solid var(--line2)}
+.nav button{color:var(--mut);border-radius:24px}
+.nav button[aria-current=page]{background:var(--vio);color:var(--dk)}
+.nav .bd{background:var(--k)}
+.fab{background:var(--vio);color:var(--dk)}
+.btn{border-radius:24px;background:var(--vio);color:var(--dk)}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.sun{background:var(--sun);color:var(--dk)}
+.seg button,.filters button{border-radius:24px;border:1px solid var(--line);background:var(--card)}
+.seg button[aria-pressed=true],.filters button[aria-pressed=true]{background:var(--vio);border-color:var(--vio);color:var(--dk)}
+.news{background:var(--card);color:var(--ink);border:1px solid var(--line2);border-left:4px solid var(--vio);border-radius:14px}
+.news .btn.alt{background:var(--bg)}
+.bk::after{background:linear-gradient(rgba(10,16,33,.1) 30%,var(--bg))}
+.x{background:rgba(10,16,33,.65)}
+.picker{background:linear-gradient(180deg,#1b2a55,var(--bg) 72%)}
+.pp .av{border-radius:24px}
+.dt small{color:var(--hot)}
+.chip{background:var(--sun);color:var(--dk);border-radius:24px}
+.epc{width:48px;height:48px;border:2px solid var(--vio);color:var(--vio);background:none}
+.epc[aria-pressed=true]{background:var(--vio);border-color:var(--vio);color:var(--dk)}
+.ep{grid-template-columns:128px minmax(0,1fr) 48px;background:var(--bg);border-radius:14px;border:1px solid var(--line2)}
+.ep p{color:var(--mut)}
+.soon{color:var(--hot)}
+.taste{background:var(--card);border:1px solid var(--line2);border-radius:14px;position:relative;overflow:hidden}
+.taste::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 120% at 100% 0%,rgba(181,190,255,.16),transparent 60%);pointer-events:none}
+.tg span{background:rgba(181,190,255,.1);border:1px solid var(--line2);border-radius:24px}
+.tg span b{color:var(--vio)}
+.taste p{color:var(--mut)}
+.match{background:var(--vio);color:var(--dk);border-radius:24px;padding:5px 10px;margin-top:8px}
+.mwhy{display:block;margin:6px 0 0;font-size:15px;font-weight:600;color:var(--ink);line-height:1.35}
+.mc ul{color:var(--mut)}
+.mc h3{font-size:17px}
+.toast{background:var(--card);border:1px solid var(--vio);color:var(--ink);border-radius:24px}
+.t{border-radius:14px;border:1px solid var(--line)}
+.search{border-radius:24px;border:1px solid var(--line)}
+.sp{position:fixed;width:7px;height:7px;border-radius:50%;z-index:70;pointer-events:none;animation:spark .9s ease-out forwards;box-shadow:0 0 12px 3px currentColor}
+@keyframes spark{0%{transform:translate(0,0) scale(.2);opacity:0}35%{transform:translate(var(--dx),var(--dy)) scale(1.5);opacity:1;filter:brightness(1.7)}100%{transform:translate(var(--dx),var(--dy)) scale(.5);opacity:0}}
+@media(max-width:480px){.ep{grid-template-columns:96px minmax(0,1fr) 48px}}
+.hero[hidden]{display:none}
+.mc small{display:block}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <div class="logo"><img src="apple-touch-icon.png" alt="">Couch for Two</div>
+  <span class="sync" id="sync"></span>
+  <button class="iconbtn" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <button class="me" id="meBtn" aria-label="Switch who is watching"><span class="av both" id="meAv">K+S</span><span id="meName">Together</span></button>
+</div></header>
+
+<section class="hero" id="heroSec"><div class="wrap">
+  <h1 class="hi" id="hello">Tonight on the couch</h1>
+  <div id="heroCard"><div class="empty">Loading your shows…</div></div>
+</div></section>
+
+<main class="wrap" id="view"></main>
+
+<nav class="nav" aria-label="Sections">
+  <button data-tab="home" aria-current="page">Tonight</button>
+  <button data-tab="drops">Drops<span class="bd" id="dropDot" hidden></span></button>
+  <button data-tab="lib">Our list</button>
+  <button data-tab="picks">Picks</button>
+  <button data-tab="us">Us</button>
+</nav>
+<button class="fab" id="addBtn" aria-label="Add a show">+</button>
+
+<div class="ov" id="ov" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<div class="picker" id="picker" hidden>
+  <div>
+    <h2>Who's on the couch?</h2>
+    <div class="pp">
+      <button data-me="katie"><span class="av k">K</span>Katie</button>
+      <button data-me="sean"><span class="av s">S</span>Sean</button>
+      <button data-me="both"><span class="av both">K+S</span>Together</button>
+    </div>
+  </div>
+</div>
+
+<script id="seed" type="application/json">[{"id":"the-murder-of-jonbenet-ramsey","kind":"show","data":{"t":"The Murder of JonBenét Ramsey","p":"Netflix","k":"Show","who":"katie","st":{"katie":"watching"},"ep":{"katie":3},"s":1,"added":"2026-12-12","lt":"2026-12-12"}},{"id":"the-real-housewives-of-potomac","kind":"show","data":{"t":"The Real Housewives of Potomac","p":"Bravo","k":"Show","who":"katie","st":{"katie":"watching"},"ep":{},"s":11,"added":"2026-12-12"}},{"id":"the-real-housewives-of-salt-lake-city","kind":"show","data":{"t":"The Real Housewives of Salt Lake City","p":"Bravo","k":"Show","who":"katie","st":{"katie":"watching"},"ep":{},"s":7,"added":"2026-12-12"}},{"id":"house-of-the-dragon","kind":"show","data":{"t":"House of the Dragon","p":"Max","k":"Show","who":"both","st":{"katie":"done","sean":"done"},"ep":{},"added":"2026-07-09","s":3}},{"id":"love-island-usa","kind":"show","data":{"t":"Love Island USA","p":"Peacock","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-09","s":8,"nx":{"w":"Summer 2027","l":"Season 9 confirmed, Ariana Madix hosting","at":"2026-12-12"}}},{"id":"in-the-city","kind":"show","data":{"t":"In the City","p":"Peacock","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-09"}},{"id":"legends","kind":"show","data":{"t":"Legends","p":"Other","k":"Show","who":"both","st":{"katie":"done","sean":"done"},"ep":{},"added":"2026-07-09","s":1,"rt":{"katie":"loved"}}},{"id":"love-island-uk","kind":"show","data":{"t":"Love Island UK","p":"Hulu","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-09","s":13,"nx":{"w":"Summer 2027","l":"Next season","at":"2026-12-12"}}},{"id":"the-testaments","kind":"show","data":{"t":"The Testaments","p":"Hulu","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-14"}},{"id":"task","kind":"show","data":{"t":"Task","p":"Max","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-14"}},{"id":"rupaul-s-drag-race","kind":"show","data":{"t":"RuPaul's Drag Race","p":"Other","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-14"}},{"id":"beef","kind":"show","data":{"t":"Beef","p":"Netflix","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-14","s":2}},{"id":"half-man","kind":"show","data":{"t":"Half Man","p":"Netflix","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-14"}},{"id":"death-by-lightning","kind":"show","data":{"t":"Death by Lightning","p":"Netflix","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-14"}},{"id":"widow-s-bay","kind":"show","data":{"t":"Widow's Bay","p":"Apple TV+","k":"Show","who":"both","st":{"katie":"done","sean":"done"},"ep":{},"added":"2026-07-14","s":1,"rt":{"katie":"loved"}}},{"id":"margo-s-got-money-troubles","kind":"show","data":{"t":"Margo's Got Money Troubles","p":"Apple TV+","k":"Show","who":"both","st":{"katie":"queue","sean":"queue"},"ep":{},"added":"2026-07-14"}},{"id":"only-murders-in-the-building","kind":"show","data":{"t":"Only Murders in the Building","p":"Hulu","k":"Show","who":"katie","st":{"katie":"dropped"},"ep":{},"added":"2026-07-14"}},{"id":"top-chef","kind":"show","data":{"t":"Top Chef","p":"Bravo","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-14"}},{"id":"bait","kind":"show","data":{"t":"Bait","p":"Prime","k":"Show","who":"both","st":{"katie":"queue","sean":"queue"},"ep":{},"added":"2026-07-14"}},{"id":"wonder-man","kind":"show","data":{"t":"Wonder Man","p":"Disney+","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-14"}},{"id":"pluribus","kind":"show","data":{"t":"Pluribus","p":"Apple TV+","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-14","rt":{"katie":"loved"}}},{"id":"paradise","kind":"show","data":{"t":"Paradise","p":"Hulu","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-14","nx":{"w":"Early 2027, date TBA","l":"Final season (3) coming","at":"2026-12-12"}}},{"id":"the-beast-in-me","kind":"show","data":{"t":"The Beast in Me","p":"Netflix","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-14"}},{"id":"dtf-st-louis","kind":"show","data":{"t":"DTF St. Louis","p":"Max","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-14"}},{"id":"your-friends-and-neighbors","kind":"show","data":{"t":"Your Friends and Neighbors","p":"Apple TV+","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-14","rt":{"katie":"good"}}},{"id":"a-knight-of-the-seven-kingdoms","kind":"show","data":{"t":"A Knight of the Seven Kingdoms","p":"Max","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-14"}},{"id":"the-bear","kind":"show","data":{"t":"The Bear","p":"Hulu","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-14"}},{"id":"the-comeback","kind":"show","data":{"t":"The Comeback","p":"Max","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-14"}},{"id":"slow-horses","kind":"show","data":{"t":"Slow Horses","p":"Apple TV+","k":"Show","who":"both","st":{"katie":"done","sean":"done"},"ep":{},"added":"2026-07-14","nx":{"d":"2026-09-16","l":"Season 6 is out — all 6 eps","x":"Finale aired Oct 21; season 7 already renewed","out":true,"at":"2026-12-12"}}},{"id":"black-rabbit","kind":"show","data":{"t":"Black Rabbit","p":"Netflix","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-14"}},{"id":"the-pitt","kind":"show","data":{"t":"The Pitt","p":"Max","k":"Show","who":"both","st":{"katie":"done","sean":"done"},"ep":{},"added":"2026-07-14","s":2,"nx":{"d":"2027-01-07","l":"Season 3 premieres","x":"Thursdays 9pm ET on HBO Max · 15 eps, finale Apr 15","at":"2026-12-12"}}},{"id":"the-traitors","kind":"show","data":{"t":"The Traitors","p":"Peacock","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-14","nx":{"d":"2027-01-14","l":"Season 5 premieres","x":"2 eps, then Thursdays 9pm ET · finale & reunion Mar 18","at":"2026-12-12"}}},{"id":"the-gilded-age","kind":"show","data":{"t":"The Gilded Age","p":"Max","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-14"}},{"id":"hacks","kind":"show","data":{"t":"Hacks","p":"Max","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-14","rt":{"katie":"loved"}}},{"id":"abbott-elementary","kind":"show","data":{"t":"Abbott Elementary","p":"Hulu","k":"Show","who":"katie","st":{"katie":"dropped"},"ep":{},"added":"2026-07-14"}},{"id":"spider-noir","kind":"show","data":{"t":"Spider-Noir","p":"Prime","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-14"}},{"id":"shrinking","kind":"show","data":{"t":"Shrinking","p":"Apple TV+","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-14"}},{"id":"the-diplomat","kind":"show","data":{"t":"The Diplomat","p":"Netflix","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-14"}},{"id":"industry","kind":"show","data":{"t":"Industry","p":"Max","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-15"}},{"id":"daredevil-born-again","kind":"show","data":{"t":"Daredevil: Born Again","p":"Disney+","k":"Show","who":"both","st":{"katie":"done","sean":"done"},"ep":{},"added":"2026-07-15","s":2}},{"id":"rhoa","kind":"show","data":{"t":"RHOA","p":"Bravo","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-15","nx":{"w":"Expected Mar 2027, unconfirmed","l":"New season expected","at":"2026-12-12"}}},{"id":"ladies-of-london","kind":"show","data":{"t":"Ladies of London","p":"Bravo","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-15"}},{"id":"chad-powers","kind":"show","data":{"t":"Chad Powers","p":"Hulu","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-15"}},{"id":"for-all-mankind","kind":"show","data":{"t":"For All Mankind","p":"Apple TV+","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-15"}},{"id":"chief-of-war","kind":"show","data":{"t":"Chief of War","p":"Apple TV+","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-15"}},{"id":"southern-hospitality","kind":"show","data":{"t":"Southern Hospitality","p":"Bravo","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-15"}},{"id":"rhobh","kind":"show","data":{"t":"RHOBH","p":"Bravo","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-15","nx":{"w":"Expected Feb 2027, unconfirmed","l":"New season expected","at":"2026-12-12"}}},{"id":"imperfect-women","kind":"show","data":{"t":"Imperfect Women","p":"Apple TV+","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-15"}},{"id":"say-nothing","kind":"show","data":{"t":"Say Nothing","p":"Hulu","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-15"}},{"id":"a-thousand-blows","kind":"show","data":{"t":"A Thousand Blows","p":"Hulu","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-15"}},{"id":"young-sherlock","kind":"show","data":{"t":"Young Sherlock","p":"Prime","k":"Show","who":"both","st":{"katie":"pool","sean":"pool"},"ep":{},"added":"2026-07-15","s":1}},{"id":"the-lowdown","kind":"show","data":{"t":"The Lowdown","p":"Hulu","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-15"}},{"id":"law-order-svu","kind":"show","data":{"t":"Law & Order: SVU","p":"Peacock","k":"Show","who":"katie","st":{"katie":"watching"},"ep":{},"added":"2026-07-15"}},{"id":"fallout","kind":"show","data":{"t":"Fallout","p":"Prime","k":"Show","who":"katie","st":{"katie":"pool"},"ep":{},"added":"2026-07-15","s":2}},{"id":"culinary-cup","kind":"show","data":{"t":"Culinary Cup","p":"Other","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-15"}},{"id":"rhori","kind":"show","data":{"t":"RHORI","p":"Bravo","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-15","nx":{"w":"Expected Apr 2027, unconfirmed","l":"Season 2 expected","at":"2026-12-12"}}},{"id":"love-overboard","kind":"show","data":{"t":"Love Overboard","p":"Bravo","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-15"}},{"id":"the-count-of-monte-cristo","kind":"show","data":{"t":"The Count of Monte Cristo","p":"PBS","k":"Show","who":"both","st":{"katie":"pool","sean":"pool"},"ep":{},"added":"2026-07-15","s":1}},{"id":"company-retreat","kind":"show","data":{"t":"Company Retreat","p":"Other","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-15"}},{"id":"the-night-manager","kind":"show","data":{"t":"The Night Manager","p":"Prime","k":"Show","who":"katie","st":{"katie":"pool"},"ep":{},"added":"2026-07-15","s":2}},{"id":"love-island-all-stars","kind":"show","data":{"t":"Love Island All Stars","p":"Peacock","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-15","nx":{"w":"January 2027 (UK)","l":"New All Stars season, reportedly 6 weeks long","at":"2026-12-12"}}},{"id":"grey-house","kind":"show","data":{"t":"Grey House","p":"Prime","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-15"}},{"id":"the-other-bennet-sister","kind":"show","data":{"t":"The Other Bennet Sister","p":"Other","k":"Show","who":"katie","st":{"katie":"pool"},"ep":{},"added":"2026-07-17"}},{"id":"criminal-record","kind":"show","data":{"t":"Criminal Record","p":"Apple TV+","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-17"}},{"id":"the-white-princess","kind":"show","data":{"t":"The White Princess","p":"Other","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-17"}},{"id":"ludwig","kind":"show","data":{"t":"Ludwig","p":"Other","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-17"}},{"id":"married-at-first-sight","kind":"show","data":{"t":"Married at First Sight","p":"Peacock","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-18"}},{"id":"lucky","kind":"show","data":{"t":"Lucky","p":"Apple TV+","k":"Show","who":"both","st":{"katie":"done","sean":"done"},"ep":{},"added":"2026-07-18"}},{"id":"furious","kind":"show","data":{"t":"Furious","p":"Hulu","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-18"}},{"id":"the-forsytes","kind":"show","data":{"t":"The Forsytes","p":"PBS","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-18"}},{"id":"marble-hall-murders","kind":"show","data":{"t":"Marble Hall Murders","p":"PBS","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-18"}},{"id":"sugar","kind":"show","data":{"t":"Sugar","p":"Apple TV+","k":"Show","who":"both","st":{"katie":"done","sean":"done"},"ep":{},"added":"2026-07-18","s":1,"nx":{"d":"2026-06-19","l":"Season 2 is out — all 8 eps","x":"You finished season 1 together; season 2 finished Aug 7","out":true,"at":"2026-12-12"}}},{"id":"the-capture","kind":"show","data":{"t":"The Capture","p":"Peacock","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-18"}},{"id":"neagley","kind":"show","data":{"t":"Neagley","p":"Prime","k":"Show","who":"both","st":{"katie":"done","sean":"done"},"ep":{},"added":"2026-07-18"}},{"id":"the-shards","kind":"show","data":{"t":"The Shards","p":"Hulu","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-07-18","s":1}},{"id":"real-housewives-of-london","kind":"show","data":{"t":"Real Housewives of London","p":"Peacock","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-25"}},{"id":"the-odyssey","kind":"show","data":{"t":"The Odyssey","p":"Theater","k":"Movie","who":"katie","st":{"katie":"dropped"},"ep":{},"added":"2026-07-25"}},{"id":"spider-man","kind":"show","data":{"t":"Spider-Man","p":"Theater","k":"Movie","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-25"}},{"id":"world-war-2-with-tom-hanks","kind":"show","data":{"t":"World War 2 with Tom Hanks","p":"Prime","k":"Docuseries","who":"katie","st":{"katie":"pool"},"ep":{},"added":"2026-07-25"}},{"id":"pompeii-out-of-time","kind":"show","data":{"t":"Pompeii: Out of Time","p":"Hulu","k":"Docuseries","who":"katie","st":{"katie":"pool"},"ep":{},"added":"2026-07-25"}},{"id":"reacher","kind":"show","data":{"t":"Reacher","p":"Prime","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-07-25"}},{"id":"dinner-with-a-vampire","kind":"show","data":{"t":"Dinner with a Vampire","p":"Other","k":"Show","who":"katie","st":{"katie":"pool"},"ep":{},"added":"2026-07-26"}},{"id":"lanterns","kind":"show","data":{"t":"Lanterns","p":"Max","k":"Show","who":"both","st":{"katie":"done","sean":"done"},"ep":{},"added":"2026-07-26","s":1}},{"id":"supergirl","kind":"show","data":{"t":"Supergirl","p":"Max","k":"Movie","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-08-16"}},{"id":"the-hardacres","kind":"show","data":{"t":"The Hardacres","p":"BritBox","k":"Show","who":"katie","st":{"katie":"pool"},"ep":{},"added":"2026-08-23","s":2}},{"id":"kraven-the-hunter","kind":"show","data":{"t":"Kraven the Hunter","p":"Hulu","k":"Movie","who":"katie","st":{"katie":"pool"},"ep":{},"added":"2026-09-11"}},{"id":"brothers","kind":"show","data":{"t":"Brothers","p":"Apple TV+","k":"Show","who":"both","st":{"katie":"pool","sean":"pool"},"ep":{},"added":"2026-09-11","s":1}},{"id":"blood-sacrifice","kind":"show","data":{"t":"Blood Sacrifice","p":"Netflix","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-09-11"}},{"id":"the-rings-of-power","kind":"show","data":{"t":"The Rings of Power","p":"Prime","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-09-11","s":3}},{"id":"the-secret-lives-of-mormon-wives","kind":"show","data":{"t":"The Secret Lives of Mormon Wives","p":"Hulu","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-09-11","s":5}},{"id":"cupertino","kind":"show","data":{"t":"Cupertino","p":"Paramount+","k":"Show","who":"both","st":{"katie":"queue","sean":"queue"},"ep":{},"added":"2026-09-11"}},{"id":"last-seen","kind":"show","data":{"t":"Last Seen","p":"Apple TV+","k":"Show","who":"both","st":{"katie":"pool","sean":"pool"},"ep":{},"added":"2026-09-11"}},{"id":"dig","kind":"show","data":{"t":"Dig","p":"Peacock","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-09-11"}},{"id":"east-of-eden","kind":"show","data":{"t":"East of Eden","p":"Netflix","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-09-11"}},{"id":"lioness","kind":"show","data":{"t":"Lioness","p":"Paramount+","k":"Show","who":"katie","st":{"katie":"pool"},"ep":{},"added":"2026-09-11","s":3}},{"id":"wheel-of-time","kind":"show","data":{"t":"Wheel of Time","p":"Prime","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-09-11"}},{"id":"war","kind":"show","data":{"t":"War","p":"Max","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-09-11","s":1}},{"id":"ghosts","kind":"show","data":{"t":"Ghosts","p":"Paramount+","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-09-11","nx":{"d":"2027-01-25","l":"Season 6 returns","x":"CBS time-slot premiere, next day on Paramount+","at":"2026-12-12"}}},{"id":"silo","kind":"show","data":{"t":"Silo","p":"Apple TV+","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-09-11","nx":{"d":"2027-07-09","l":"Final season premieres","x":"Season 4 wraps the story on Apple TV+","at":"2026-12-12"}}},{"id":"a-killer-story","kind":"show","data":{"t":"A Killer Story","p":"Max","k":"Docuseries","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-09-11"}},{"id":"monster","kind":"show","data":{"t":"Monster","p":"Netflix","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-09-26","s":4}},{"id":"4-blocks-zero","kind":"show","data":{"t":"4 Blocks Zero","p":"Max","k":"Show","who":"katie","st":{"katie":"pool"},"ep":{},"added":"2026-09-26"}},{"id":"line-of-fire","kind":"show","data":{"t":"Line of Fire","p":"Peacock","k":"Show","who":"katie","st":{"katie":"pool"},"ep":{},"added":"2026-09-26"}},{"id":"eternally-yours","kind":"show","data":{"t":"Eternally Yours","p":"Paramount+","k":"Show","who":"katie","st":{"katie":"pool"},"ep":{},"added":"2026-09-26","nx":{"d":"2027-01-25","l":"Back from winter break","x":"Second half of season 1 on CBS / Paramount+","at":"2026-12-12"}}},{"id":"unabomber","kind":"show","data":{"t":"Unabomber","p":"Netflix","k":"Movie","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-09-26"}},{"id":"the-great-british-baking-show","kind":"show","data":{"t":"The Great British Baking Show","p":"Netflix","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-09-26"}},{"id":"nocturne","kind":"show","data":{"t":"Nocturne","p":"Apple TV+","k":"Show","who":"both","st":{"katie":"watching","sean":"watching"},"ep":{},"added":"2026-09-26","nx":{"d":"2026-12-18","l":"New episode Friday","x":"Weekly on Fridays · finale Dec 25","at":"2026-12-12"}}},{"id":"youth","kind":"show","data":{"t":"Youth","p":"Max","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-09-26","s":1}},{"id":"visionquest","kind":"show","data":{"t":"VisionQuest","p":"Disney+","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-09-26"}},{"id":"below","kind":"show","data":{"t":"Below","p":"Netflix","k":"Show","who":"katie","st":{"katie":"done"},"ep":{},"added":"2026-09-26"}},{"id":"tommy-and-tuppence","kind":"show","data":{"t":"Tommy and Tuppence","p":"BritBox","k":"Show","who":"katie","st":{"katie":"pool"},"ep":{},"added":"2026-09-26"}},{"id":"murder-in-a-small-town","kind":"show","data":{"t":"Murder in a Small Town","p":"Hulu","k":"Show","who":"katie","st":{"katie":"pool"},"ep":{},"added":"2026-09-27"}},{"id":"war-and-peace","kind":"show","data":{"t":"War and Peace","p":"Other","k":"Show","who":"katie","st":{"katie":"pool"},"ep":{},"added":"2026-10-13"}},{"id":"presumed-innocent","kind":"show","data":{"t":"Presumed Innocent","p":"Apple TV+","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-12-02"}},{"id":"criminal","kind":"show","data":{"t":"Criminal","p":"Prime","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-12-02"}},{"id":"pride-and-prejudice","kind":"show","data":{"t":"Pride and Prejudice","p":"Netflix","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-12-02","nx":{"d":"2026-12-03","l":"New limited series is streaming","x":"Netflix adaptation, out since Dec 3","out":true,"at":"2026-12-12"}}},{"id":"the-age-of-innocence","kind":"show","data":{"t":"The Age of Innocence","p":"Netflix","k":"Show","who":"katie","st":{"katie":"queue"},"ep":{},"added":"2026-12-02"}},{"id":"12-12-12","kind":"show","data":{"t":"12 12 12","p":"Apple TV+","k":"Show","who":"both","st":{"katie":"watching","sean":"watching"},"ep":{},"added":"2026-12-02"}},{"id":"trinity","kind":"show","data":{"t":"Trinity","p":"Netflix","k":"Show","who":"both","st":{"katie":"queue","sean":"queue"},"ep":{},"added":"2026-12-02"}},{"id":"prodigies","kind":"show","data":{"t":"Prodigies","p":"Apple TV+","k":"Show","who":"katie","st":{"katie":"pool"},"ep":{},"added":"2026-12-03"}},{"id":"the-spot","kind":"show","data":{"t":"The Spot","p":"Hulu","k":"Show","who":"katie","st":{"katie":"pool"},"ep":{},"added":"2026-12-03","nx":{"d":"2027-01-13","l":"Series premiere on Hulu","x":"Listed as a Jan 13 premiere — check it’s the one you meant","at":"2026-12-12"}}},{"id":"true-crime-crime-in-progress","kind":"show","data":{"t":"True Crime: Crime in Progress","p":"Other","k":"Show","who":"katie","st":{"katie":"pool"},"ep":{},"added":"2026-12-05"}},{"id":"rec:harry-potter","kind":"rec","data":{"t":"Harry Potter","p":"Max","d":"2026-12-25","l":"Series premiere","why":"The big Christmas Day event series — a fit for your House of the Dragon nights.","for":"both"}},{"id":"rec:bosch-start-of-watch","kind":"rec","data":{"t":"Bosch: Start of Watch","p":"MGM+","d":"2027-01-10","l":"Series premiere","why":"New detective series; you two keep going for Reacher, Neagley and Sugar.","for":"both"}},{"id":"rec:3-body-problem","kind":"rec","data":{"t":"3 Body Problem","p":"Netflix","d":"2027-01-14","l":"Season 2 premieres","why":"Big-swing sci-fi for fans of Silo and Fallout.","for":"both"}},{"id":"rec:rhonj","kind":"rec","data":{"t":"The Real Housewives of New Jersey","p":"Bravo","d":"2027-01-19","l":"Season 15 premieres","why":"Teresa, Melissa and Dolores return with five new Housewives.","for":"katie"}},{"id":"rec:wife-swap-rh","kind":"rec","data":{"t":"Wife Swap: The Real Housewives Edition","p":"Bravo","d":"2026-12-30","l":"Season 2 premieres","why":"Phaedra, Angela, Gina and more swap lives — pure Bravo chaos.","for":"katie"}},{"id":"rec:emily-in-paris","kind":"rec","data":{"t":"Emily in Paris","p":"Netflix","d":"2026-12-24","l":"Final season","why":"Light, glossy holiday binge for a cozy week off.","for":"katie"}},{"id":"rec:bad-monkey","kind":"rec","data":{"t":"Bad Monkey","p":"Apple TV+","d":"2026-12-02","l":"Season 2 is out","why":"Funny Florida crime caper; Brothers-style banter with a mystery.","for":"both"}}]</script>
+<script id="fncode" type="text/plain">// Couch for Two — daily alerts. Supabase Edge Function named "couch-alerts".
+// Needs secrets: VAPID_PUBLIC, VAPID_PRIVATE, TMDB_TOKEN (SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided automatically).
+import webpush from "npm:web-push@3.6.7";
+
+const SB = Deno.env.get("SUPABASE_URL")!;
+const SRK = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const TM = Deno.env.get("TMDB_TOKEN") || "";
+webpush.setVapidDetails("mailto:alerts@couchfortwo.app", Deno.env.get("VAPID_PUBLIC")!, Deno.env.get("VAPID_PRIVATE")!);
+
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
+const H = { apikey: SRK, Authorization: `Bearer ${SRK}`, "Content-Type": "application/json" };
+async function db(path: string, o: RequestInit = {}) {
+  const r = await fetch(`${SB}/rest/v1/${path}`, { ...o, headers: { ...H, ...(o.headers || {}) } });
+  if (!r.ok) throw new Error(await r.text());
+  return (o.method && o.method !== "GET") ? null : r.json();
+}
+const put = (rows: any[]) => rows.length ? db("couch", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(rows) }) : null;
+const ymd = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago" }).format(d);
+const fmt = (s: string) => { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d, 12)).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }); };
+const plus = (s: string, n: number) => { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d + n, 12)).toISOString().slice(0, 10); };
+async function tmdb(path: string) {
+  const bearer = TM.startsWith("eyJ");
+  const u = "https://api.themoviedb.org/3/" + path + (bearer ? "" : (path.includes("?") ? "&" : "?") + "api_key=" + TM);
+  const r = await fetch(u, { headers: bearer ? { Authorization: "Bearer " + TM } : {} });
+  if (!r.ok) throw new Error("tmdb " + r.status);
+  return r.json();
+}
+const ep = (e: any) => e && e.air_date ? { d: e.air_date, s: e.season_number, e: e.episode_number, n: (e.name || "").slice(0, 80) } : null;
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  let body: any = {};
+  try { body = await req.json(); } catch (_) { /* empty */ }
+  const rows: any[] = await db("couch?select=id,kind,data");
+  const subs = rows.filter(r => r.kind === "push");
+  async function send(sub: any, msg: any) {
+    try { await webpush.sendNotification(sub.data.sub, JSON.stringify(msg)); return true; }
+    catch (e: any) {
+      if (e && (e.statusCode === 404 || e.statusCode === 410)) await db("couch?id=eq." + encodeURIComponent(sub.id), { method: "DELETE", headers: { Prefer: "return=minimal" } });
+      return false;
+    }
+  }
+
+  // "Send a test" button in the app
+  if (body.test) {
+    const mine = subs.filter(x => x.data?.sub?.endpoint === body.endpoint);
+    let ok = 0;
+    for (const x of mine) if (await send(x, { title: "Couch for Two", body: "Alerts are on! You’ll hear about new episodes here.", tag: "test" })) ok++;
+    return Response.json({ sent: ok }, { headers: CORS });
+  }
+
+  const t = ymd(new Date());
+  const isSunday = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Chicago" })).getDay() === 0;
+  const shows = rows.filter(r => r.kind === "show");
+  const tm = new Map(rows.filter(r => r.kind === "tm").map(r => [r.id.slice(3), r.data]));
+  const notified: Record<string, string> = { ...(rows.find(r => r.id === "meta:notified")?.data || {}) };
+  const who = (s: any) => s.data.who === "both" ? ["katie", "sean"] : [s.data.who || "katie"];
+  const cares = (s: any, p: string) => { const v = s.data.st?.[p]; return v === "watching" || v === "queue" || v === "pool" || (v === "done" && s.data.k !== "Movie"); };
+
+  // 1. refresh air dates from TMDB for every series someone cares about
+  const updates: any[] = [];
+  if (TM) {
+    const todo = shows.filter(s => tm.get(s.id)?.id && tm.get(s.id).type === "tv" && who(s).some(p => cares(s, p)));
+    let i = 0;
+    await Promise.all(Array.from({ length: 6 }, async () => {
+      while (i < todo.length) {
+        const s = todo[i++]; const c = tm.get(s.id);
+        try {
+          const d = await tmdb("tv/" + c.id);
+          const nd = { ...c, next: ep(d.next_episode_to_air), last: ep(d.last_episode_to_air), status: d.status || c.status, seasons: d.number_of_seasons || c.seasons, poster: d.poster_path || c.poster, back: d.backdrop_path || c.back, at: t };
+          updates.push({ id: "tm:" + s.id, kind: "tm", data: nd }); tm.set(s.id, nd);
+        } catch (_) { /* skip this show today */ }
+      }
+    }));
+    await put(updates);
+  }
+
+  // 2. work out what's worth a ping
+  const lines: Record<string, string[]> = { katie: [], sean: [], both: [] };
+  for (const s of shows) {
+    const c = tm.get(s.id); if (!c || !c.next) continue;
+    const ps = who(s).filter(p => cares(s, p)); if (!ps.length) continue;
+    const title = s.data.t, n = c.next;
+    let line = "", key = "";
+    if (n.d === t) {
+      line = n.e === 1 ? `${title}: Season ${n.s} premieres today` : `${title}: new episode today (S${n.s}·E${n.e})`;
+      key = `today|${s.id}|${n.d}|${n.s}x${n.e}`;
+    } else if (n.e === 1 && n.d > t) {
+      line = `${title}: Season ${n.s} premieres ${fmt(n.d)}`;
+      key = `ann|${s.id}|${n.s}|${n.d}`;
+    } else if (isSunday && n.d > t && n.d <= plus(t, 7)) {
+      line = `${title}: new episode ${fmt(n.d)}`;
+      key = `week|${s.id}|${n.d}|${n.s}x${n.e}`;
+    }
+    if (!line || notified[key]) continue;
+    notified[key] = t;
+    lines[ps.length === 2 ? "both" : ps[0]].push(line);
+  }
+
+  // Sunday: this week's "Made for you" picks (saved by the app when you open Picks)
+  if (isSunday) {
+    for (const scope of ["both", "katie", "sean"]) {
+      const pk = rows.find(r => r.id === "meta:picks:" + scope)?.data;
+      if (!pk || !pk.top?.length || pk.at < plus(t, -8)) continue;
+      const key = `picks|${scope}|${pk.at}`;
+      if (notified[key]) continue;
+      notified[key] = t;
+      lines[scope].push(`New picks${scope === "both" ? " for you two" : ""}: ${pk.top.map((x: any) => x.t).join(", ")}`);
+    }
+  }
+
+  // 3. send one bundled notification per device
+  let sent = 0;
+  for (const sub of subs) {
+    const p = sub.data?.who;
+    const list = [...lines.both, ...(lines[p] || [])];
+    if (!list.length) continue;
+    const msg = { title: list.length === 1 ? "On the couch tonight" : `${list.length} couch updates`, body: list.slice(0, 4).join("\n") + (list.length > 4 ? `\n+${list.length - 4} more in the app` : ""), tag: "daily-" + t, url: "./#drops" };
+    if (await send(sub, msg)) sent++;
+  }
+
+  // keep the "already told you" list short
+  const cutoff = plus(t, -150);
+  for (const k in notified) if (notified[k] < cutoff) delete notified[k];
+  await put([{ id: "meta:notified", kind: "meta", data: notified }]);
+  return Response.json({ refreshed: updates.length, sent }, { headers: CORS });
+});
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const P={katie:{n:'Katie',c:'k',i:'K'},sean:{n:'Sean',c:'s',i:'S'}};
+const ST={queue:'Up next',watching:'Watching',pool:'In the pool',done:'Done',dropped:'Dropped'};
+const MOODS=[['all','Anything'],['cozy','Cozy & clever',['Mystery','Comedy','Family','Romance']],['edge','Edge of my seat',['Crime','Thriller','Action & Adventure','Action','War & Politics','War']],['epic','Big & epic',['Sci-Fi & Fantasy','Fantasy','Science Fiction','Adventure']],['reality','Reality fix',['Reality','Talk']],['light','Something light',['Comedy','Animation','Family','Romance']],['learn','Learn something',['Documentary','History']]];
+const REALITY=/housewives|love island|traitors|top chef|married at first sight|mormon wives|baking|ladies of london|southern hospitality|love overboard|culinary|drag race/i;
+function moodsOf(sh){const c=tmc[sh.id]||{},g=c.genres||[],out=new Set();for(const [k,,gs] of MOODS){if(gs&&g.some(x=>gs.includes(x)))out.add(k)}if(REALITY.test(sh.t||''))out.add('reality');if(sh.k==='Docuseries')out.add('learn');return out}
+let mood='all';
+const RATE={loved:'Loved it',good:'Good',fine:'Fine',skip:'Skip'};
+const PLAT=['Netflix','Max','Hulu','Prime','Apple TV+','Peacock','Bravo','Disney+','Paramount+','PBS','BritBox','CBS','MGM+','AMC+','Theater','Other'];
+const GR=[['#16244a','#405278'],['#0A1021','#2b3a63'],['#1b2a52','#6f7bd1'],['#0f2a2e','#3f8f7a'],['#2a1f3d','#7d5f97'],['#13294b','#4f78a8'],['#121D34','#5a6a9a'],['#1d2350','#8a93e0']];
+const PAT=['repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0 2px,transparent 2px 14px)','radial-gradient(circle at 80% 22%,rgba(255,255,255,.32) 0 17%,transparent 18%)','repeating-radial-gradient(circle at 100% 0,rgba(255,255,255,.14) 0 3px,transparent 3px 18px)','radial-gradient(circle at 18% 28%,rgba(255,255,255,.28),transparent 42%)','conic-gradient(from 210deg at 75% 25%,rgba(255,255,255,.2),transparent 22%,rgba(255,255,255,.1) 48%,transparent 70%)','linear-gradient(115deg,transparent 55%,rgba(255,255,255,.18) 55% 62%,transparent 62%)'];
+const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+/* ---------- state ---------- */
+let cfg=LS.get('c2-cfg',{});
+let rows=new Map(),shows=[],recs=[],stats={},tmc={},metas={};
+let me=LS.get('c2-me',null),tab='home',filt='active',q='',openId=null,confirmDel=false,loaded=false,lastSig='';
+let tmRecs=null,trending=null;
+
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ds(new Date());
+const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const days=s=>Math.round((pd(s)-pd(today()))/864e5);
+const wk=(d=new Date())=>{d=new Date(d);d.setDate(d.getDate()-((d.getDay()+6)%7));return ds(d)};
+const when=n=>n===0?'Today':n===1?'Tomorrow':n===-1?'Yesterday':n<0?(-n)+' days ago':'in '+n+' days';
+const fmt=s=>{const d=pd(s);return MON[d.getMonth()]+' '+d.getDate()};
+const slug=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||('show-'+Date.now());
+function hash(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+const look=t=>{const h=hash(t);const g=GR[h%GR.length];return `--a:${g[0]};--b:${g[1]};--pat:${PAT[(h>>>5)%PAT.length]}`};
+const okPath=p=>typeof p==='string'&&/^\/[A-Za-z0-9._-]+$/.test(p);
+const img=(p,s='w342')=>okPath(p)?'https://image.tmdb.org/t/p/'+s+p:'';
+
+/* ---------- Supabase (REST) ---------- */
+async function sb(path,opt={}){
+  const base=String(cfg.sb||'').replace(/\/+$/,'');
+  const r=await fetch(base+'/rest/v1/'+path,{...opt,headers:{apikey:cfg.key,Authorization:'Bearer '+cfg.key,'Content-Type':'application/json',...(opt.headers||{})}});
+  if(!r.ok){const t=await r.text().catch(()=>'');throw new Error(r.status+' '+t.slice(0,160))}
+  if((opt.method||'GET')==='GET')return r.json();return null;
+}
+function ingest(list){
+  rows=new Map(list.map(r=>[r.id,r]));
+  shows=[];recs=[];stats={};tmc={};metas={};
+  for(const r of list){const d=r.data||{};
+    if(r.kind==='show')shows.push({id:r.id,...d});
+    else if(r.kind==='rec')recs.push({id:r.id,...d});
+    else if(r.kind==='stat')stats[r.id.replace('stat:','')]=d;
+    else if(r.kind==='tm')tmc[r.id.slice(3)]=d;
+    else if(r.kind==='meta')metas[r.id]=d;}
+}
+async function load(force){
+  if(!cfg.sb||!cfg.key)return;
+  try{
+    const list=await sb('couch?select=id,kind,data,updated_at&order=id');
+    const sig=list.map(r=>r.id+r.updated_at).join('|');
+    $('#sync').textContent='Synced';
+    if(sig===lastSig&&!force&&loaded)return;
+    lastSig=sig;ingest(list);const first=!loaded;loaded=true;render();
+    if(openId&&!document.activeElement?.closest?.('#sheet'))showSheet(openId);
+    if(first){refreshTm();if(!shows.length)setupSheet(true)}
+  }catch(e){$('#sync').textContent='Offline';if(!loaded)$('#heroCard').innerHTML=`<div class="empty">Can’t reach your shared list (${esc(e.message)}). Check Settings.</div>`}
+}
+async function put(id,kind,data){
+  const prev=rows.get(id);rows.set(id,{id,kind,data,updated_at:'local'});ingest([...rows.values()]);render();
+  try{await sb('couch',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify([{id,kind,data}])});return true}
+  catch(e){if(prev)rows.set(id,prev);else rows.delete(id);ingest([...rows.values()]);render();toast('Didn’t save — check your connection');return false}
+}
+async function putMany(list){for(let i=0;i<list.length;i+=50)await sb('couch',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(list.slice(i,i+50))})}
+async function del(id){await sb('couch?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=minimal'}});rows.delete(id);ingest([...rows.values()]);render()}
+const saveShow=(sh,fields)=>{const {id,...d}=sh;return put(id,'show',{...d,...fields})};
+
+/* ---------- TMDB ---------- */
+async function tmdb(path,params={}){
+  if(!cfg.tm)throw new Error('no tmdb');
+  const u=new URL('https://api.themoviedb.org/3/'+path);for(const k in params)u.searchParams.set(k,params[k]);
+  const h={accept:'application/json'};if(String(cfg.tm).startsWith('eyJ'))h.Authorization='Bearer '+cfg.tm;else u.searchParams.set('api_key',cfg.tm);
+  const r=await fetch(u,{headers:h});if(!r.ok)throw new Error('TMDB '+r.status);return r.json();
+}
+const clean=t=>String(t).replace(/\(.*?\)/g,'').replace(/\bRHOA\b/,'The Real Housewives of Atlanta').replace(/\bRHOBH\b/,'The Real Housewives of Beverly Hills').replace(/\bRHORI\b/,'The Real Housewives of Rhode Island').trim();
+async function match(sh){
+  const type=sh.k==='Movie'?'movie':'tv';
+  const r=await tmdb('search/'+type,{query:clean(sh.t),include_adult:'false'});
+  const res=r.results||[];if(!res.length)return null;
+  const nm=x=>(x.name||x.title||'').toLowerCase();const want=clean(sh.t).toLowerCase();
+  const exact=res.filter(x=>nm(x)===want).sort((a,b)=>(b.popularity||0)-(a.popularity||0));
+  const pick=exact[0]||res[0];return {id:pick.id,type};
+}
+async function details(id,type){
+  const d=await tmdb(type+'/'+id,{append_to_response:'watch/providers'});
+  const ep=e=>e&&e.air_date?{d:e.air_date,s:e.season_number,e:e.episode_number,n:(e.name||'').slice(0,80)}:null;
+  const prov=((d['watch/providers']||{}).results||{}).US;
+  return {id,type,poster:d.poster_path||null,back:d.backdrop_path||null,status:d.status||'',seasons:d.number_of_seasons||null,
+    next:ep(d.next_episode_to_air),last:ep(d.last_episode_to_air),genres:(d.genres||[]).map(g=>g.name).slice(0,4),
+    ov:(d.overview||'').slice(0,420),net:((d.networks||[])[0]||{}).name||'',
+    prov:prov&&prov.flatrate&&prov.flatrate[0]?prov.flatrate[0].provider_name:'',rel:d.release_date||d.first_air_date||'',ctry:d.origin_country||[],neps:d.number_of_episodes||null,kind:d.type||'',at:today()};
+}
+let tmBusy=false;
+async function refreshTm(onlyId){
+  if(!cfg.tm||tmBusy)return;tmBusy=true;
+  const t=today(),todo=shows.filter(sh=>{
+    if(onlyId)return sh.id===onlyId;
+    if(sh.p==='Theater')return false;const c=tmc[sh.id];if(!c)return true;if(c.id&&c.ctry===undefined)return true;if(c.none&&days(c.at||'2000-01-01')>-14)return false;
+    const age=-days(c.at||'2000-01-01');const active=whoList(sh).some(p=>['watching','queue','pool'].includes(stOf(sh,p)))||(c.next&&c.next.d>=t);
+    return age>=(active?1:7);});
+  const out=[];let i=0;
+  async function worker(){while(i<todo.length){const sh=todo[i++];try{
+    let c=tmc[sh.id];let m=c&&c.id?{id:c.id,type:c.type}:await match(sh);
+    if(!m){out.push({id:'tm:'+sh.id,kind:'tm',data:{none:true,at:t}});continue}
+    const d=await details(m.id,m.type);if(c&&c.fixed)d.fixed=true;
+    out.push({id:'tm:'+sh.id,kind:'tm',data:d});
+  }catch(e){if(String(e.message).includes('401')){toast('Your TMDB key isn’t working — check Settings');i=todo.length}}}}
+  if(todo.length)$('#sync').textContent='Updating shows…';
+  await Promise.all([worker(),worker(),worker(),worker()]);
+  if(out.length){try{await putMany(out);for(const r of out)rows.set(r.id,{...r,updated_at:'local'});ingest([...rows.values()]);render();if(openId)showSheet(openId)}catch(e){}}
+  $('#sync').textContent='Synced';tmBusy=false;
+  if(!LS.get('c2-seeninit',false)&&shows.length){const s=seen();shows.forEach(sh=>newsFor(sh).forEach(n=>s[n.key]=1));LS.set('c2-seen',s);LS.set('c2-seeninit',true);render()}
+}
+
+/* ---------- people/status helpers ---------- */
+const people=()=>me==='both'?['katie','sean']:[me];
+const whoList=sh=>sh.who==='both'?['katie','sean']:[sh.who||'katie'];
+const mine=sh=>me==='both'?sh.who==='both':whoList(sh).includes(me);
+const stOf=(sh,p)=>(sh.st||{})[p]||null;
+const ORDER=['watching','queue','pool','done','dropped'];
+const statusFor=(sh,ps)=>{const v=ps.map(p=>stOf(sh,p)).filter(Boolean);return ORDER.find(o=>v.includes(o))||null};
+const myStatus=sh=>me==='both'?statusFor(sh,['katie','sean']):stOf(sh,me);
+
+/* ---------- drops ---------- */
+function newsFor(sh){
+  const c=tmc[sh.id],t=today(),out=[];
+  if(c&&c.next&&c.next.d>=t)out.push({d:c.next.d,l:c.next.e===1?`Season ${c.next.s} premieres`:`S${c.next.s} · E${c.next.e}${c.next.n&&!/^Episode \d+$/.test(c.next.n)?' “'+c.next.n+'”':''}`});
+  else if(c&&c.last&&days(c.last.d)>=-21&&days(c.last.d)<=0)out.push({d:c.last.d,out:true,l:c.last.e===1?`Season ${c.last.s} just premiered`:`New episode S${c.last.s} · E${c.last.e}`});
+  if(c&&c.seasons&&sh.s&&c.seasons>sh.s&&!(c.next&&c.next.d>=t))out.push({d:c.last&&c.last.d,out:true,l:`Season ${c.seasons} is available`});
+  if(sh.nx&&!out.length){const n=sh.nx;if(n.d&&(n.d>=t||n.out))out.push({d:n.d,l:n.l,x:n.x,out:n.d<t});else if(!n.d&&n.w)out.push({w:n.w,l:n.l})}
+  if(c&&/canceled|ended/i.test(c.status||'')&&['watching','queue'].includes(myStatus(sh))&&!out.length)out.push({w:c.status==='Canceled'?'Canceled':'Ended — no more seasons',l:c.status==='Canceled'?'Show was canceled':'Series has ended',fyi:true});
+  return out.map(n=>({...n,key:sh.id+'|'+n.l+'|'+(n.d||n.w)}));
+}
+const recMine=r=>me==='both'?r.for==='both':(r.for===me||r.for==='both');
+function allDrops(){
+  const t=today(),up=[],out=[],later=[];
+  for(const sh of shows){if(!mine(sh))continue;for(const n of newsFor(sh)){const it={sh,...n};if(n.d&&n.d>=t&&!n.out)up.push(it);else if(n.out)out.push(it);else if(n.w)later.push(it)}}
+  for(const r of recs){if(!recMine(r)||!r.d||r.d<t)continue;up.push({sh:{id:'',t:r.t,p:r.p},rec:r,d:r.d,l:r.l||'Premieres',key:r.id})}
+  up.sort((a,b)=>a.d<b.d?-1:1);out.sort((a,b)=>(a.d||'')<(b.d||'')?1:-1);
+  return {up,out,later};
+}
+const seen=()=>LS.get('c2-seen',{});
+const isNew=k=>!seen()[k];
+function markSeen(){const s=seen(),{up,out,later}=allDrops();[...up,...out,...later].forEach(n=>s[n.key]=1);LS.set('c2-seen',s);$('#dropDot').hidden=true}
+const showFresh=sh=>mine(sh)&&newsFor(sh).some(n=>!n.fyi&&isNew(n.key));
+
+/* ---------- posters ---------- */
+function poster(sh,opt={}){
+  const t=sh.t||'Untitled',len=t.length,c=sh.id?tmc[sh.id]:sh._tm;
+  const src=c&&img(c.poster);
+  const st=myStatus(sh);let meta='';
+  if(opt.meta!==false&&sh.id){
+    const dots=whoList(sh).map(p=>`<i class="dot ${P[p].c}" title="${P[p].n}"></i>`).join('');
+    const ep=me!=='both'&&st==='watching'&&(sh.ep||{})[me]?' · ep '+sh.ep[me]:'';
+    meta=`<span class="pm">${dots}${st?esc(ST[st])+esc(ep):''}</span>`;
+  }
+  return `<div class="pst${src?' img':''}" style="${look(t)}">${src?`<img src="${src}" alt="" loading="lazy" onerror="this.parentNode.classList.remove('img');this.remove()">`:''}${src?'':`<i class="pg">${esc(t.replace(/^the\s+/i,'').charAt(0).toUpperCase())}</i>`}${sh.p&&opt.plat!==false?`<span class="pf">${esc(sh.p)}${sh.s?' · S'+esc(sh.s):''}</span>`:''}${opt.fresh&&sh.id&&showFresh(sh)?'<span class="new">NEW</span>':''}<b class="pt ${len>22?'l':len>12?'m':''}">${esc(t)}</b>${meta}</div>`;
+}
+function tile(sh,tick=true){
+  return `<div class="tile"><button class="tile" data-open="${esc(sh.id)}" aria-label="${esc(sh.t)} details">${poster(sh,{fresh:true})}</button>${tick?`<button class="tick" data-tick="${esc(sh.id)}" aria-label="Check off an episode of ${esc(sh.t)}">${CHK}</button>`:''}<div class="cap">${esc(sh.t)}</div></div>`;
+}
+
+/* ---------- views ---------- */
+function renderHero(){
+  const name=me==='both'?'you two':P[me]?.n;
+  $('#hello').innerHTML=`Tonight on the couch, <em class="${me==='both'?'':P[me]?.c||''}">${esc(name||'friend')}</em>`;
+  $('#heroSec').style.removeProperty('--hbg');
+  if(!loaded)return;
+  const {up}=allDrops();
+  if(!up.length){$('#heroCard').innerHTML='<div class="empty">No dated premieres on your list right now. New dates appear here automatically.</div>';return}
+  const n=up[0],dd=days(n.d),c=n.sh.id&&tmc[n.sh.id],bg=c&&img(c.back,'w1280');
+  if(bg)$('#heroSec').style.setProperty('--hbg',`url('${bg}')`);
+  $('#heroCard').innerHTML=`<button class="next" ${n.sh.id?`data-open="${esc(n.sh.id)}"`:'data-tab-go="drops"'}>
+    <div><span class="lab">Next drop · ${esc(n.sh.p||'')}</span><h3>${esc(n.sh.t)}</h3><p>${esc(n.l||'')}</p></div>
+    <div class="cd" aria-label="${esc(when(dd))}"><b aria-hidden="true">${dd}</b><span>${esc(dd===0?'Today':dd===1?'Tomorrow':'in '+dd+' days')} · ${esc(fmt(n.d))}</span></div></button>`;
+}
+function viewHome(){
+  const m=shows.filter(mine);
+  const watching=m.filter(s=>myStatus(s)==='watching').sort((a,b)=>(b.lt||'')<(a.lt||'')?-1:1);
+  const fresh=m.filter(showFresh);
+  const queue=m.filter(s=>myStatus(s)==='queue').slice(0,16);
+  const gap=shows.filter(s=>s.who==='both'&&(stOf(s,'katie')!==stOf(s,'sean')||((s.ep||{}).katie||0)!==((s.ep||{}).sean||0)));
+  const w=wk(),cnt=p=>((stats[p]||{}).weeks||{})[w]||0;
+  const kc=cnt('katie'),scn=cnt('sean'),mx=Math.max(kc,scn,1);
+  const sc=p=>{const s=stats[p]||{},c=cnt(p);return `<div class="sc"><span class="av ${P[p].c}">${P[p].i}</span><div style="flex:1"><small>${P[p].n} this week</small><div><b>${c}</b> <small>check-offs${s.streak>1&&s.last&&days(s.last)>=-1?' · '+s.streak+'-day streak':''}</small></div><div class="bar"><i style="width:${c/mx*100}%;background:var(--${P[p].c})"></i></div></div></div>`};
+  return `
+  <section class="sec"><div class="sh"><h2>Keep watching</h2><small>Tap the check after each episode</small></div>
+    ${watching.length?`<div class="rail">${watching.map(s=>tile(s)).join('')}</div>`:'<p class="note">Nothing in progress. Start something from your list below.</p>'}</section>
+  ${fresh.length?`<section class="sec"><div class="sh"><h2>Fresh news</h2><small>New seasons and dates since you last looked</small></div><div class="rail">${fresh.map(s=>tile(s,false)).join('')}</div></section>`:''}
+  <section class="sec"><div class="sh"><h2>Couch scoreboard</h2><small>Resets every Monday</small></div><div class="score">${sc('katie')}${sc('sean')}</div></section>
+  ${gap.length?`<section class="sec"><div class="sh"><h2>Out of sync</h2><small>Shared shows where one of you is ahead</small></div><div class="rail">${gap.slice(0,16).map(s=>tile(s)).join('')}</div></section>`:''}
+  ${moodSection(m)}
+  ${queue.length?`<section class="sec"><div class="sh"><h2>Up next</h2><button class="btn alt" data-tab-go="lib">See the whole list</button></div><div class="rail">${queue.map(s=>tile(s)).join('')}</div></section>`:''}`;
+}
+function moodSection(m){
+  const pool=m.filter(s=>['pool','queue'].includes(myStatus(s)));if(!pool.length)return '';
+  const list=(mood==='all'?pool:pool.filter(s=>moodsOf(s).has(mood))).sort((a,b)=>(myStatus(a)==='pool'?0:1)-(myStatus(b)==='pool'?0:1)||(b.lt||b.added||'').localeCompare(a.lt||a.added||''));
+  return `<section class="sec" id="moodSec"><div class="sh"><h2>In the mood for…</h2><small>From your pool and up-next list</small></div>
+  <div class="filters" role="group" aria-label="Mood">${MOODS.map(([k,l])=>`<button data-mood="${k}" aria-pressed="${mood===k}">${l}</button>`).join('')}</div>
+  ${list.length?`<div class="rail">${list.slice(0,24).map(s=>tile(s)).join('')}</div>`:`<p class="note">Nothing in that mood right now${cfg.tm?'':' — moods use show genres from TMDB'}.</p>`}</section>`;
+}
+function viewDrops(){
+  const {up,out,later}=allDrops();
+  const row=n=>{const dt=n.d&&pd(n.d),dd=n.d&&days(n.d);return `<button class="tr" ${n.sh.id?`data-open="${esc(n.sh.id)}"`:'data-tab-go="picks"'}>
+    <div class="dt">${n.d?`<small>${n.out?'Out':MON[dt.getMonth()]}</small><b>${n.out?'✓':dt.getDate()}</b>`:'<small>Soon</small><b>…</b>'}</div>${poster(n.sh,{meta:false})}
+    <div><h3>${esc(n.sh.t)}</h3><p>${esc(n.sh.p||'')} · ${esc(n.l||'')}${n.w?' · '+esc(n.w):''}${n.rec?' · not on your list yet':''}${n.out&&n.d?' · '+esc(fmt(n.d)):''}</p></div>
+    ${n.d&&!n.out?`<span class="chip">${esc(when(dd))}</span>`:isNew(n.key)&&!n.fyi?'<span class="chip">New</span>':'<span></span>'}</button>`};
+  return `
+  <section class="sec"><div class="sh"><h2>Coming up</h2><button class="btn sun" id="icsAll"${up.length?'':' disabled'}>Add to my calendar</button></div>
+    <p class="note" style="margin:-6px 0 14px">Live air dates for everything you track. The calendar button adds each premiere with a 9am reminder.</p>
+    <div class="tl">${up.length?up.map(row).join(''):'<p class="note">No dated premieres yet.</p>'}</div></section>
+  ${out.length?`<section class="sec"><div class="sh"><h2>Out now</h2><small>New episodes and seasons you may have missed</small></div><div class="tl">${out.map(row).join('')}</div></section>`:''}
+  ${later.length?`<section class="sec"><div class="sh"><h2>On the horizon</h2><small>Announced or worth knowing</small></div><div class="tl">${later.map(row).join('')}</div></section>`:''}
+  ${cfg.tm?'':'<p class="note">Add your free TMDB key in Settings to get live air dates for every show.</p>'}`;
+}
+function viewLib(){
+  return `<section class="sec"><div class="sh"><h2>${me==='both'?'Our shared list':esc(P[me].n)+'’s list'}</h2><small id="libCount"></small></div>
+  <input class="search" id="q" type="search" placeholder="Search your shows" value="${esc(q)}" aria-label="Search your shows">
+  <div class="filters" role="group" aria-label="Filter">${[['active','Watching + up next'],['watching','Watching'],['queue','Up next'],['pool','The pool'],['done','Done'],['dropped','Dropped'],['all','Everything']].map(([k,l])=>`<button data-filt="${k}" aria-pressed="${filt===k}">${l}</button>`).join('')}</div>
+  <div class="grid" id="libGrid"></div></section>`;
+}
+function fillLib(){
+  const g=$('#libGrid');if(!g)return;
+  let list=shows.filter(mine);
+  if(q)list=list.filter(s=>(s.t||'').toLowerCase().includes(q.toLowerCase()));
+  if(filt==='active')list=list.filter(s=>['watching','queue'].includes(myStatus(s)));
+  else if(filt!=='all')list=list.filter(s=>myStatus(s)===filt);
+  const rank={watching:0,queue:1,pool:2,done:3,dropped:4};
+  list.sort((a,b)=>(rank[myStatus(a)]??4)-(rank[myStatus(b)]??4)||(a.t||'').localeCompare(b.t||''));
+  g.innerHTML=list.length?list.map(s=>tile(s)).join(''):'<p class="note">Nothing here yet.</p>';
+  $('#libCount').textContent=list.length+' shows';
+}
+function viewPicks(){
+  const list=recs.filter(recMine).sort((a,b)=>(a.d||'9')<(b.d||'9')?-1:1);
+  const owned=new Set(Object.values(tmc).map(c=>c&&c.id).filter(Boolean));
+  const card=(r,i)=>`<div class="tile">${poster({t:r.t,p:r.p,_tm:{poster:r.poster}},{meta:false})}<div class="cap" style="white-space:normal"><b style="color:var(--ink)">${esc(r.t)}</b><br>${esc(r.why||'')}</div><div class="acts" style="margin-top:8px"><button class="btn" style="min-height:40px;padding:0 14px" data-addtm="${esc(i)}">Add</button></div></div>`;
+  const tr=(trending||[]).filter(x=>!owned.has(x.id)).slice(0,14);
+  const tmr=(tmRecs&&tmRecs.who===me?tmRecs.list:[]).filter(x=>!owned.has(x.id));
+  window.__pool=[...tmr,...tr];
+  return `<section class="sec"><div class="sh"><h2>Made for ${me==='both'?'you two':esc(P[me].n)}</h2>${cfg.tm?'<button class="btn alt" data-mfyre>Refresh</button>':''}</div>
+    ${tasteCard()}${mfyCards()}</section>
+  <section class="sec"><div class="sh"><h2>From the release calendar</h2><small>Big premieres we spotted</small></div>
+    <div class="grid">${list.length?list.map(r=>`<div class="tile">${poster({t:r.t,p:r.p},{meta:false})}<div class="cap" style="white-space:normal"><b style="color:var(--ink)">${esc(r.t)}</b>${r.d?' · '+esc(fmt(r.d)):''}<br>${esc(r.why||'')}</div><div class="acts" style="margin-top:8px"><button class="btn" style="min-height:40px;padding:0 14px" data-addrec="${esc(r.id)}">Add</button><button class="btn alt" style="min-height:40px;padding:0 14px" data-nope="${esc(r.id)}">Not for us</button></div></div>`).join(''):'<p class="note">No picks right now.</p>'}</div></section>
+  ${cfg.tm?`<section class="sec"><div class="sh"><h2>Because you watched…</h2><small>Based on what ${me==='both'?'you’ve finished together':'you’ve finished and loved'}</small></div>
+    ${tmr.length?`<div class="rail">${tmr.slice(0,16).map((r,i)=>card(r,i)).join('')}</div>`:'<p class="note">Finding matches…</p>'}</section>
+  <section class="sec"><div class="sh"><h2>Everyone’s watching</h2><small>Trending on TV this week</small></div>
+    ${tr.length?`<div class="rail">${tr.map((r,i)=>card(r,tmr.length+i)).join('')}</div>`:'<p class="note">Loading…</p>'}</section>`:'<p class="note">Add your free TMDB key in Settings for “Because you watched” picks and trending shows.</p>'}`;
+}
+async function loadPicks(){
+  if(!cfg.tm)return;
+  try{
+    if(!trending){const r=await tmdb('trending/tv/week');trending=(r.results||[]).map(x=>({id:x.id,type:'tv',t:x.name,poster:x.poster_path,why:'Trending this week',rel:x.first_air_date}))}
+    if(!tmRecs||tmRecs.who!==me){
+      const ps=people();
+      const seeds=shows.filter(s=>(me==='both'?s.who==='both':whoList(s).includes(me))&&tmc[s.id]&&tmc[s.id].id&&tmc[s.id].type==='tv'&&ps.some(p=>['done','watching'].includes(stOf(s,p))))
+        .sort((a,b)=>(ps.some(p=>(b.rt||{})[p]==='loved')?1:0)-(ps.some(p=>(a.rt||{})[p]==='loved')?1:0)||((b.added||'')>(a.added||'')?1:-1)).slice(0,10);
+      const score=new Map();
+      await Promise.all(seeds.map(async s=>{try{const r=await tmdb('tv/'+tmc[s.id].id+'/recommendations');(r.results||[]).slice(0,12).forEach((x,i)=>{const cur=score.get(x.id)||{id:x.id,type:'tv',t:x.name,poster:x.poster_path,sc:0,by:[]};cur.sc+=1/(i+2);if(cur.by.length<2)cur.by.push(s.t);score.set(x.id,cur)})}catch(e){}}));
+      tmRecs={who:me,list:[...score.values()].sort((a,b)=>b.sc-a.sc).slice(0,20).map(x=>({...x,why:'Because you watched '+x.by.join(' & ')}))};
+    }
+    if(tab==='picks')render();
+  }catch(e){}
+  loadMfy();
+}
+/* ---------- taste engine: "Made for you" ---------- */
+const GID={10759:'Action & Adventure',16:'Animation',35:'Comedy',80:'Crime',99:'Documentary',18:'Drama',10751:'Family',10762:'Kids',9648:'Mystery',10763:'News',10764:'Reality',10765:'Sci-Fi & Fantasy',10766:'Soap',10767:'Talk',10768:'War & Politics',37:'Western'};
+const NICE={'Sci-Fi & Fantasy':'sci-fi & fantasy','Action & Adventure':'action','War & Politics':'political drama','Crime':'crime','Mystery':'mystery','Drama':'drama','Comedy':'comedy','Reality':'reality TV','Documentary':'docs','Family':'family','Animation':'animation','Soap':'soapy drama'};
+const pkey=n=>{n=String(n||'').toLowerCase();if(/netflix/.test(n))return 'netflix';if(/\bmax\b|hbo/.test(n))return 'max';if(/hulu/.test(n))return 'hulu';if(/prime|amazon/.test(n))return 'prime';if(/apple/.test(n))return 'apple';if(/peacock|bravo|nbc/.test(n))return 'peacock';if(/disney/.test(n))return 'disney';if(/paramount|cbs/.test(n))return 'paramount';if(/britbox/.test(n))return 'britbox';if(/pbs/.test(n))return 'pbs';if(/mgm/.test(n))return 'mgm';if(/amc/.test(n))return 'amc';return n};
+const PNAME={netflix:'Netflix',max:'Max',hulu:'Hulu',prime:'Prime Video',apple:'Apple TV+',peacock:'Peacock',disney:'Disney+',paramount:'Paramount+',britbox:'BritBox',pbs:'PBS',mgm:'MGM+',amc:'AMC+'};
+function taste(){
+  const ps=people(),g={},cty={},svc={},nope=((metas['meta:taste']||{}).nope)||{};let shortDone=0,longDone=0,n=0;
+  for(const s of shows){
+    if(me==='both'?s.who!=='both':!whoList(s).includes(me))continue;
+    if(s.p&&s.p!=='Theater'&&s.p!=='Other')svc[pkey(s.p)]=(svc[pkey(s.p)]||0)+1;
+    const c=tmc[s.id];if(!c||!c.genres)continue;const st=statusFor(s,ps);
+    let w={done:3,watching:2.5,queue:1,pool:.6,dropped:-2.5}[st]??0;
+    if(ps.some(p=>(s.rt||{})[p]==='loved'))w+=3;if(ps.some(p=>(s.rt||{})[p]==='skip'))w-=2.5;
+    c.genres.forEach(x=>g[x]=(g[x]||0)+w);(c.ctry||[]).forEach(x=>cty[x]=(cty[x]||0)+w);n++;
+    if(st==='done'&&c.neps){if(c.neps<=10)shortDone++;else longDone++}
+  }
+  for(const k in nope){const x=nope[k];if(me!=='both'&&x.who&&x.who!=='both'&&x.who!==me)continue;(x.g||[]).forEach(y=>g[y]=(g[y]||0)-1.5)}
+  const mx=Math.max(1,...Object.values(g).map(Math.abs)),cmx=Math.max(1,...Object.values(cty));
+  return {g,gn:k=>(g[k]||0)/mx,uk:(cty.GB||0)/cmx,svc,short:shortDone>=longDone,n,nope,
+    top:Object.entries(g).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>[k,Math.round(v/mx*100)])};
+}
+let mfy=null,mfyBusy=false;
+async function loadMfy(force){
+  if(!cfg.tm||mfyBusy)return;const key='c2-mfy-'+me+'-'+today();
+  if(!force){const c=LS.get(key,null);if(c){mfy=c;return}}
+  mfyBusy=true;
+  try{
+    const T=taste();const owned=new Set(Object.values(tmc).map(c=>c&&c.id).filter(Boolean));const nope=new Set(Object.keys(T.nope).map(Number));
+    const dd=k=>ds(new Date(Date.now()+k*864e5));
+    const base={watch_region:'US',with_original_language:'en',sort_by:'popularity.desc',include_adult:'false'};
+    const calls=[tmdb('discover/tv',{...base,'first_air_date.gte':dd(-75),'first_air_date.lte':dd(120),page:1}),tmdb('discover/tv',{...base,'first_air_date.gte':dd(-75),'first_air_date.lte':dd(120),page:2}),tmdb('discover/tv',{...base,'air_date.gte':dd(-10),'air_date.lte':dd(45),'vote_count.gte':20,page:1})];
+    const res=(await Promise.all(calls.map(p=>p.catch(()=>({results:[]}))))).flatMap(r=>r.results||[]);
+    const recBy=new Map(((tmRecs&&tmRecs.who===me)?tmRecs.list:[]).map(x=>[x.id,x.by]));
+    for(const [id,by] of recBy)if(!res.some(r=>r.id===id))res.push({id,genre_ids:[],popularity:20,_rec:true});
+    const seen=new Set(),cand=[];
+    for(const r of res){if(!r||seen.has(r.id)||owned.has(r.id)||nope.has(r.id))continue;seen.add(r.id);
+      const pre=(r.genre_ids||[]).reduce((a,i)=>a+T.gn(GID[i]||''),0)+(recBy.has(r.id)?1:0)+Math.min((r.popularity||0)/300,.3);cand.push({r,pre})}
+    cand.sort((a,b)=>b.pre-a.pre);
+    const top=cand.slice(0,32),out=[];let i=0;const t=today();
+    async function w(){while(i<top.length){const {r}=top[i++];try{
+      const d=await tmdb('tv/'+r.id,{append_to_response:'watch/providers'});
+      const gs=(d.genres||[]).map(x=>x.name);if(gs.some(x=>['Kids','News','Talk','Soap'].includes(x))&&!gs.some(x=>T.gn(x)>.3))continue;
+      const fl=(((d['watch/providers']||{}).results||{}).US||{}).flatrate||[];const pk=fl.map(f=>pkey(f.provider_name));const have=pk.find(k=>T.svc[k]);
+      const net=((d.networks||[])[0]||{}).name||'';const prem=d.first_air_date||'';const nx=d.next_episode_to_air;
+      let sc=0;const why=[];
+      const gsc=gs.map(x=>[x,T.gn(x)]).sort((a,b)=>b[1]-a[1]);const gsum=gsc.reduce((a,x)=>a+x[1],0)/Math.sqrt(Math.max(gsc.length,1));sc+=gsum*1.6;
+      const liked=gsc.filter(x=>x[1]>.25).slice(0,2).map(x=>NICE[x[0]]||x[0].toLowerCase());
+      const tg=gsc.find(x=>x[1]>.25);let fin=0;
+      if(tg)fin=shows.filter(s=>(me==='both'?s.who==='both':whoList(s).includes(me))&&statusFor(s,people())==='done'&&((tmc[s.id]||{}).genres||[]).includes(tg[0])).length;
+      if(tg&&fin>=2)why.push(`${me==='both'?'You both finished':'You’ve finished'} ${fin} ${NICE[tg[0]]||tg[0].toLowerCase()} shows${liked.length>1?' — this one adds '+liked[1]:''}`);
+      else if(liked.length)why.push(`Matches your ${liked.join(' & ')} streak`);
+      if(gsc.some(x=>x[1]<-.2)){sc-=.4}
+      if((d.origin_country||[]).includes('GB')&&T.uk>.25){sc+=.35;why.push('British, like a lot of what you finish')}
+      if(recBy.has(r.id)){sc+=.5;why.push('Fans of '+recBy.get(r.id).join(' & ')+' love it')}
+      if(have){sc+=.45;why.push('On '+(PNAME[have]||have)+', which you already use')}
+      else if(pk.length){sc-=.35;why.push('Streams on '+(fl[0].provider_name||'another service'))}
+      else if(prem>t){why.push('Premieres '+fmt(prem)+(net?' on '+net:''))}
+      if(prem>t){sc+=.3}else if(prem>=ds(new Date(Date.now()-60*864e5))){sc+=.25;why.push('Brand new — premiered '+fmt(prem))}
+      else if(nx&&nx.air_date){sc+=.15;why.push(nx.episode_number===1?`Season ${nx.season_number} starts ${fmt(nx.air_date)}`:'New episodes weekly')}
+      const ne=d.number_of_episodes||0;if(ne&&ne<=10&&T.short){sc+=.2;why.push(`Only ${ne} episode${ne>1?'s':''} — easy to finish`)}
+      sc+=Math.min((d.popularity||0)/400,.25);
+      out.push({id:d.id,type:'tv',t:d.name,poster:d.poster_path,g:gs,sc,why:why.slice(0,3),d:prem>t?prem:(nx&&nx.air_date>=t?nx.air_date:''),dl:prem>t?'Series premiere':(nx&&nx.episode_number===1?'Season '+nx.season_number+' premieres':'New episode'),prov:have?PNAME[have]:(fl[0]?fl[0].provider_name:net)});
+    }catch(e){}}}
+    await Promise.all([w(),w(),w(),w(),w()]);
+    out.sort((a,b)=>b.sc-a.sc);const mx=Math.max(...out.map(x=>x.sc),1);
+    mfy={who:me,at:today(),list:out.slice(0,18).map(x=>({...x,m:Math.max(55,Math.min(98,Math.round(62+36*x.sc/mx)))}))};
+    LS.set(key,mfy);
+    const scope=me==='both'?'both':me;
+    if(mfy.list.length)put('meta:picks:'+scope,'meta',{at:today(),top:mfy.list.slice(0,3).map(x=>({t:x.t,why:x.why[0]||'',d:x.d||''}))});
+  }catch(e){}
+  mfyBusy=false;if(tab==='picks')render();
+}
+function tasteCard(){
+  const T=taste();if(!T.top.length)return '';
+  const svc=Object.entries(T.svc).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k])=>PNAME[k]||k);
+  return `<div class="taste"><h3>${me==='both'?'Your shared taste':esc(P[me].n)+'’s taste'}</h3>
+    <div class="tg">${T.top.map(([k,v])=>`<span>${esc(NICE[k]?NICE[k][0].toUpperCase()+NICE[k].slice(1):k)}<b>${v}</b></span>`).join('')}</div>
+    <p>Learned from ${T.n} shows you’ve finished, loved, watched or dropped${T.uk>.3?' · you lean British':''}${T.short?' · you finish short series':''}${svc.length?' · mostly on '+esc(svc.join(', ')):''}. “Not for us” teaches it what to skip.</p></div>`;
+}
+function mfyCards(){
+  if(!cfg.tm)return '<p class="note">Add your free TMDB key in Settings to turn on “Made for you”.</p>';
+  if(!mfy||mfy.who!==me)return '<p class="note">Scanning new and upcoming shows for you…</p>';
+  if(!mfy.list.length)return '<p class="note">No strong matches right now — check back next week.</p>';
+  return `<div class="mfy">${mfy.list.map((x,i)=>`<div class="mc">${poster({t:x.t,_tm:{poster:x.poster}},{meta:false})}<div><h3>${esc(x.t)}</h3><small>${esc([x.prov,x.d?x.dl+' '+fmt(x.d):''].filter(Boolean).join(' · '))}</small><span class="match">${x.m}% match</span>${x.why[0]?`<span class="mwhy">${esc(x.why[0])}</span>`:''}${x.why.length>1?`<ul>${x.why.slice(1).map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
+    <div class="acts"><button class="btn" data-mfyadd="${i}">Add</button><button class="btn alt" data-mfypool="${i}">To the pool</button><button class="btn alt" data-mfynope="${i}">Not for us</button></div></div></div>`).join('')}</div>`;
+}
+
+/* ---------- Us (habits) ---------- */
+function viewUs(){
+  const grp={together:shows.filter(s=>s.who==='both'),katie:shows.filter(s=>s.who==='katie'),sean:shows.filter(s=>s.who==='sean')};
+  const stG=(s,g)=>g==='together'?statusFor(s,['katie','sean']):stOf(s,g);
+  const cnt=(g)=>{const c={done:0,watching:0,queue:0,pool:0,dropped:0,n:grp[g].length};grp[g].forEach(s=>{const v=stG(s,g);if(v)c[v]++});return c};
+  const C={together:cnt('together'),katie:cnt('katie'),sean:cnt('sean')};
+  const pct=c=>c.n?Math.round(c.done/c.n*100):0;
+  const all=shows.length,done=shows.filter(s=>statusFor(s,whoList(s))==='done').length,drop=shows.filter(s=>statusFor(s,whoList(s))==='dropped').length;
+  const watchingAll=shows.filter(s=>whoList(s).some(p=>stOf(s,p)==='watching'));
+  const stale=watchingAll.filter(s=>!s.lt||days(s.lt)<-30);
+  // platforms
+  const plat={};shows.forEach(s=>{const p=s.p||'Other';const v=statusFor(s,whoList(s));plat[p]=plat[p]||{done:0,watching:0,queue:0};if(v==='pool')plat[p].queue++;else if(plat[p][v]!==undefined)plat[p][v]++});
+  const pl=Object.entries(plat).map(([p,c])=>({p,...c,t:c.done+c.watching+c.queue})).filter(x=>x.t).sort((a,b)=>b.t-a.t).slice(0,10);
+  const pmax=Math.max(...pl.map(x=>x.t),1);
+  const backlog=[...pl].sort((a,b)=>(b.queue-b.done)-(a.queue-a.done))[0],closer=[...pl].sort((a,b)=>b.done-a.done)[0];
+  // genres
+  const gen=g=>{const m={};grp[g].forEach(s=>{const c=tmc[s.id];if(!c||!c.genres)return;if(!['done','watching'].includes(stG(s,g)))return;c.genres.forEach(x=>{x=x.replace('Sci-Fi & Fantasy','Sci-fi & fantasy').replace('Action & Adventure','Action & adventure');m[x]=(m[x]||0)+1})});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,5)};
+  // added per month
+  const mon={};shows.forEach(s=>{if(!s.added)return;const k=s.added.slice(0,7);mon[k]=(mon[k]||0)+1});
+  const months=Object.keys(mon).sort();const mmax=Math.max(...Object.values(mon),1);
+  // check-offs by week & weekday
+  const weeks=[];for(let i=7;i>=0;i--){const d=new Date();d.setDate(d.getDate()-7*i);weeks.push(wk(d))}
+  const wv=p=>weeks.map(w=>((stats[p]||{}).weeks||{})[w]||0);
+  const wmax=Math.max(...wv('katie'),...wv('sean'),1);
+  const dow=[0,1,2,3,4,5,6].map(i=>(((stats.katie||{}).dow||[])[i]||0)+(((stats.sean||{}).dow||[])[i]||0));
+  const dmax=Math.max(...dow,1),best=dow.indexOf(Math.max(...dow));
+  const rated=shows.filter(s=>s.rt&&Object.values(s.rt).some(Boolean)).length;
+  const ins=[];
+  if(C.together.n)ins.push(`Shows you watch <b>together</b> get finished <b>${pct(C.together)}%</b> of the time, versus <b>${pct(C.katie)}%</b> for Katie’s solo list${C.sean.n?` and ${pct(C.sean)}% for Sean’s`:''}. ${pct(C.together)>pct(C.katie)?'Watching as a pair keeps shows moving.':''}`);
+  ins.push(`You rarely give up: only <b>${drop}</b> of ${all} titles were dropped (${all?Math.round(drop/all*100):0}%).`);
+  const poolN=shows.filter(s=>whoList(s).some(p=>stOf(s,p)==='pool')).length;if(poolN)ins.push(`<b>${poolN}</b> shows are waiting in the pool for the right mood — try “In the mood for…” on the Tonight tab.`);
+  if(watchingAll.length)ins.push(`<b>${watchingAll.length}</b> shows are “in progress” at once${stale.length?` — <b>${stale.length}</b> haven’t been checked off in the past month. Finish or drop a few to clear the deck.`:'.'}`);
+  if(backlog&&backlog.queue>backlog.done)ins.push(`<b>${esc(backlog.p)}</b> is where shows go to wait: ${backlog.queue} queued vs ${backlog.done} finished. <b>${esc(closer.p)}</b> is where you actually finish things (${closer.done} done).`);
+  const gt=gen('together');if(gt.length)ins.push(`Your shared sweet spot: <b>${esc(gt.slice(0,3).map(x=>x[0]).join(', '))}</b>.`);
+  if(rated<all/4)ins.push(`You’ve rated only <b>${rated}</b> titles — rate shows as you finish them and your “Because you watched” picks get sharper.`);
+  if(Math.max(...dow)>2)ins.push(`<b>${DOW[best]}</b> is your biggest couch night so far.`);
+  const kp=(v,l)=>`<div class="kp"><b>${v}</b><span>${l}</span></div>`;
+  const gcol=(g,lab,cls)=>{const x=gen(g);return `<div class="gcol"><h4>${cls?`<span class="av ${cls}">${cls==='both'?'K+S':P[g].i}</span>`:''}${lab}</h4>${x.length?`<div class="hb">${x.map(([n,v])=>`<div class="hr" style="grid-template-columns:120px minmax(0,1fr) 30px"><span>${esc(n)}</span><div class="tw"><i style="width:${v/x[0][1]*100}%;background:var(--${cls==='both'?'vio':P[g]?P[g].c:'vio'})"></i></div><span>${v}</span></div>`).join('')}</div>`:'<p class="note">Not enough finished shows yet.</p>'}</div>`};
+  return `
+  <section class="sec"><div class="sh"><h2>How we watch</h2><small>Since ${months[0]?MON[+months[0].slice(5)-1]+' '+months[0].slice(0,4):'you started'}</small></div>
+    <div class="big">${kp(all,'titles tracked')}${kp(done,'finished')}${kp(watchingAll.length,'in progress')}${kp(pct(C.together)+'%','of together shows finished')}</div></section>
+  <section class="sec"><div class="sh"><h2>What it says about you</h2></div><ul class="ins">${ins.map(x=>`<li>${x}</li>`).join('')}</ul></section>
+  <section class="sec"><div class="sh"><h2>Together vs. solo</h2></div>
+    <div class="lg"><span><i style="background:var(--vio)"></i>Finished</span><span><i style="background:var(--sun)"></i>Watching</span><span><i style="background:var(--hot)"></i>In the pool</span><span><i style="background:var(--line);outline:1px solid var(--mut)"></i>Up next</span><span><i style="background:var(--red)"></i>Dropped</span></div>
+    <div class="hb">${[['together','Together'],['katie','Katie solo'],['sean','Sean solo']].map(([g,l])=>{const c=C[g],n=Math.max(c.n,1);return `<div class="hr"><span><b>${l}</b></span><div class="tw"><i style="width:${c.done/n*100}%;background:var(--vio)"></i><i style="width:${c.watching/n*100}%;background:var(--sun)"></i><i style="width:${c.pool/n*100}%;background:var(--hot)"></i><i style="width:${c.queue/n*100}%;background:transparent"></i><i style="width:${c.dropped/n*100}%;background:var(--red)"></i></div><span>${c.n} shows</span></div>`}).join('')}</div></section>
+  <section class="sec"><div class="sh"><h2>Where we watch</h2><small>Finished vs. waiting, by service</small></div>
+    <div class="lg"><span><i style="background:var(--vio)"></i>Finished</span><span><i style="background:var(--sun)"></i>Watching</span><span><i style="background:var(--hot)"></i>Waiting</span></div>
+    <div class="hb">${pl.map(x=>`<div class="hr"><span>${esc(x.p)}</span><div class="tw" style="width:${x.t/pmax*100}%"><i style="width:${x.done/x.t*100}%;background:var(--vio)"></i><i style="width:${x.watching/x.t*100}%;background:var(--sun)"></i><i style="width:${x.queue/x.t*100}%;background:var(--hot)"></i></div><span>${x.t}</span></div>`).join('')}</div></section>
+  <section class="sec"><div class="sh"><h2>Our taste</h2><small>Genres of shows finished or in progress</small></div>
+    <div class="three">${gcol('together','Together','both')}${gcol('katie','Katie','k')}${gcol('sean','Sean','s')}</div>
+    ${cfg.tm?'':'<p class="note">Genres appear once your TMDB key is added.</p>'}</section>
+  <section class="sec"><div class="sh"><h2>Check-offs, last 8 weeks</h2></div>
+    <div class="lg"><span><i style="background:var(--k)"></i>Katie</span><span><i style="background:var(--s)"></i>Sean</span></div>
+    <div class="cols">${weeks.map((w,i)=>{const k=wv('katie')[i],s=wv('sean')[i];return `<div><b>${k+s||''}</b><span style="display:flex;gap:3px;align-items:flex-end;height:110px;width:100%;justify-content:center"><i style="height:${k/wmax*100}%;background:var(--k);max-width:20px"></i><i style="height:${s/wmax*100}%;background:var(--s);max-width:20px"></i></span>${esc(fmt(w))}</div>`}).join('')}</div></section>
+  <section class="sec"><div class="sh"><h2>Favorite couch nights</h2></div>
+    <div class="cols">${dow.map((v,i)=>`<div><b>${v||''}</b><i style="height:${v/dmax*100}%"></i>${DOW[i]}</div>`).join('')}</div></section>
+  <section class="sec"><div class="sh"><h2>How the list grew</h2><small>Titles added per month</small></div>
+    <div class="cols">${months.map(k=>`<div><b>${mon[k]}</b><i style="height:${mon[k]/mmax*100}%;background:var(--hot)"></i>${MON[+k.slice(5)-1]}</div>`).join('')}</div></section>`;
+}
+
+function render(){
+  document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false'));
+  $('#heroSec').hidden=tab!=='home';$('#addBtn').hidden=tab==='us';
+  const m=me||'both';
+  $('#meAv').className='av '+(m==='both'?'both':P[m].c);$('#meAv').textContent=m==='both'?'K+S':P[m].i;$('#meName').textContent=m==='both'?'Together':P[m].n;
+  if(!me||!loaded)return;
+  $('#dropDot').hidden=!shows.some(showFresh);
+  renderHero();
+  const v=$('#view');
+  if(tab==='lib'){if(!$('#libGrid'))v.innerHTML=viewLib();fillLib()}
+  else v.innerHTML=tab==='home'?viewHome():tab==='drops'?viewDrops():tab==='picks'?viewPicks():viewUs();
+  if(tab==='us'||tab==='home')v.insertAdjacentHTML('beforeend','<p class="attr">Posters, air dates and picks from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>');
+}
+
+/* ---------- fun ---------- */
+function confetti(x,y,n=16){const cols=['#9EF6D0','#B5BEFF','#C7CDFF'];n=Math.min(n,28);for(let i=0;i<n;i++){const s=document.createElement('i');s.className='sp';s.style.left=(x-3)+'px';s.style.top=(y-3)+'px';const c=cols[i%cols.length];s.style.background=c;s.style.color=c;const a=i/n*Math.PI*2+Math.random()*.4,r=34+Math.random()*(n>20?90:46);s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r+'px');s.style.animationDelay=(Math.random()*.12)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),1150)}}
+let tt;function toast(m){document.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);clearTimeout(tt);tt=setTimeout(()=>t.remove(),2400)}
+const CHEERS=['One more in the books.'];
+async function bump(p){
+  const s={...(stats[p]||{})},w=wk(),t=today();
+  let streak=s.streak||0;if(s.last!==t)streak=(s.last&&days(s.last)===-1)?streak+1:1;
+  const weeks={...(s.weeks||{})};weeks[w]=(weeks[w]||0)+1;const keep=Object.keys(weeks).sort().slice(-26);const wk2={};keep.forEach(k=>wk2[k]=weeks[k]);
+  const dow=[...(s.dow||[0,0,0,0,0,0,0])];dow[new Date().getDay()]++;
+  await put('stat:'+p,'stat',{n:(s.n||0)+1,weeks:wk2,dow,last:t,streak});
+}
+async function tick(id,btn){
+  const sh=shows.find(s=>s.id===id);if(!sh)return;
+  const ps=people().filter(p=>whoList(sh).includes(p));if(!ps.length)return;
+  const ep={...(sh.ep||{})},st={...(sh.st||{})};
+  ps.forEach(p=>{ep[p]=(ep[p]||0)+1;if(!st[p]||st[p]==='queue'||st[p]==='pool')st[p]='watching'});
+  let s=sh.s||null,name='';const c=tmc[id];
+  if(c&&c.id&&c.type==='tv'&&s){try{const eps=await getSeason(c.id,s);const cur=eps.find(x=>x.e===ep[ps[0]]);if(cur)name=cur.n;else if(ep[ps[0]]>eps.length&&(c.seasons||0)>s){s=s+1;ps.forEach(p=>ep[p]=1);const nx=(await getSeason(c.id,s).catch(()=>[])).find(x=>x.e===1);name=nx?nx.n:''}}catch(e){}}
+  const r=btn.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2);
+  btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');
+  if(navigator.vibrate)try{navigator.vibrate(18)}catch(e){}
+  toast((ps.length>1?'Together · ':'')+sh.t+(s?' S'+s:'')+' E'+ep[ps[0]]+(name&&!/^Episode \d+$/.test(name)?' “'+name+'”':'')+' — '+CHEERS[Math.floor(Math.random()*CHEERS.length)]);
+  if(await saveShow(sh,{ep,st,lt:today(),...(s?{s}:{})}))for(const p of ps)await bump(p);
+}
+
+/* ---------- calendar ---------- */
+function ics(items){
+  const e=s=>String(s).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  const ev=items.map(n=>{const d=n.d.replace(/-/g,''),nd=ds(new Date(pd(n.d).getTime()+864e5)).replace(/-/g,'');return ['BEGIN:VEVENT','UID:'+slug(n.sh.t)+'-'+d+'@couchfortwo','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+nd,'SUMMARY:'+e('📺 '+n.sh.t+' — '+n.l),'DESCRIPTION:'+e((n.sh.p?'On '+n.sh.p+'. ':'')+'From Couch for Two'),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(n.sh.t+' — '+n.l),'TRIGGER:PT9H','END:VALARM','END:VEVENT'].join('\r\n')});
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Couch for Two//EN','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR'].join('\r\n');
+}
+function download(name,text){const b=new Blob([text],{type:'text/calendar'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+
+/* ---------- sheets ---------- */
+function openSheet(html){$('#sheet').innerHTML=html;$('#ov').hidden=false;document.body.style.overflow='hidden'}
+function closeSheet(){$('#ov').hidden=true;openId=null;confirmDel=false;document.body.style.overflow=''}
+function showSheet(id){
+  const sh=shows.find(s=>s.id===id);if(!sh)return closeSheet();openId=id;
+  const c=tmc[id]||{},ws=whoList(sh),bg=img(c.back,'w780'),news=newsFor(sh);
+  const per=['katie','sean'].map(p=>{
+    if(!ws.includes(p))return `<div class="row"><h4><span class="av ${P[p].c}">${P[p].i}</span>${P[p].n} isn’t tracking this</h4><button class="btn alt" data-join="${p}">Add to ${P[p].n}’s list</button></div>`;
+    const st=stOf(sh,p),ep=(sh.ep||{})[p]||0,rt=(sh.rt||{})[p];
+    return `<div class="row"><h4><span class="av ${P[p].c}">${P[p].i}</span>${P[p].n}</h4>
+      <div class="seg">${Object.entries(ST).map(([k,l])=>`<button data-st="${p}:${k}" aria-pressed="${st===k}">${l}</button>`).join('')}</div>
+      <div class="step"><button data-ep="${p}:-1" aria-label="One fewer episode">−</button><span>Episode ${ep}${sh.s?' of season '+esc(sh.s):''}</span><button data-ep="${p}:1" aria-label="One more episode">+</button></div>
+      <div class="seg" style="margin-top:10px">${Object.entries(RATE).map(([k,l])=>`<button data-rt="${p}:${k}" aria-pressed="${rt===k}">${l}</button>`).join('')}</div></div>`;
+  }).join('');
+  const facts=[sh.p,c.net&&c.net!==sh.p?c.net:'',sh.k,c.seasons?c.seasons+' season'+(c.seasons>1?'s':''):'',c.status&&c.status!=='Returning Series'?c.status:''].filter(Boolean);
+  openSheet(`<button class="x" data-close aria-label="Close">×</button><div class="bk" style="${look(sh.t)}${bg?`;--bgimg:url('${bg}')`:''}"></div>
+    <div class="shd">${poster(sh,{meta:false,plat:false})}<div><h3>${esc(sh.t)}</h3><div class="note">${esc(facts.join(' · '))}</div>${c.prov&&c.prov!==sh.p?`<div class="note">Streaming on ${esc(c.prov)}</div>`:''}</div></div>
+    ${c.ov?`<p class="ovw">${esc(c.ov)}</p>`:''}
+    ${news.map(n=>`<div class="news"><b>${esc(n.l)}</b><div>${esc(n.d?fmt(n.d)+', '+pd(n.d).getFullYear()+(n.out?'':' · '+when(days(n.d))):n.w||'')}</div>${n.x?`<div style="font-size:14px;margin-top:4px">${esc(n.x)}</div>`:''}${n.d&&!n.out?`<button class="btn alt" style="margin-top:10px;min-height:40px" data-ics="${esc(n.d)}|${esc(n.l)}">Remind me</button>`:''}</div>`).join('')}
+    ${c.id&&c.type==='tv'&&cfg.tm?'<div class="row" id="epg"></div>':''}
+    <div class="acts" style="margin:0 0 14px"><button class="btn sun" data-finish>${me==='both'?'We finished it!':'Finished it!'}</button><button class="btn alt" data-together>${sh.who==='both'?'Watching solo instead':'We’re watching together'}</button></div>
+    ${per}
+    <label class="f" for="nSeason">Season you’re on</label><input class="t" id="nSeason" type="number" min="1" inputmode="numeric" value="${esc(sh.s||'')}">
+    <label class="f" for="nPlat">Where to watch</label><select class="t" id="nPlat">${['',...PLAT].map(p=>`<option ${p===(sh.p||'')?'selected':''}>${esc(p)}</option>`).join('')}</select>
+    <label class="f" for="nNote">Notes</label><textarea class="t" id="nNote">${esc(sh.note||'')}</textarea>
+    ${cfg.tm?`<div class="row" style="margin-top:14px"><h4>Wrong poster or dates?</h4><input class="t" id="fixQ" placeholder="Search for the right show" value="${esc(clean(sh.t))}"><div class="res" id="fixRes"></div><div class="acts" style="margin-top:8px"><button class="btn alt" data-fix>Search</button></div></div>`:''}
+    <div class="acts"><button class="btn alt" data-del>${confirmDel?'Tap again to remove':'Remove show'}</button></div>`);
+  renderEpisodes(sh);
+}
+const seasonCache={};
+function getSeason(tmid,n){const k=tmid+':'+n;if(!seasonCache[k])seasonCache[k]=tmdb('tv/'+tmid+'/season/'+n).then(d=>(d.episodes||[]).map(e=>({e:e.episode_number,n:e.name||'',d:e.air_date||'',ov:(e.overview||'').slice(0,420),still:e.still_path,rt:e.runtime||0}))).catch(err=>{delete seasonCache[k];throw err});return seasonCache[k]}
+let epSeason=null;
+const seenEp=(sh,p,n,e)=>stOf(sh,p)==='done'||n<(sh.s||0)||(n===(sh.s||0)&&((sh.ep||{})[p]||0)>=e);
+async function renderEpisodes(sh){
+  const box=$('#epg');if(!box)return;const c=tmc[sh.id];if(!c||!c.id)return;
+  const max=Math.max(1,c.seasons||1);
+  if(!epSeason||epSeason.id!==sh.id)epSeason={id:sh.id,n:Math.min(max,sh.s||(c.last&&c.last.s)||1)};
+  const n=epSeason.n,ps=people().filter(p=>whoList(sh).includes(p)),t=today();
+  box.innerHTML=`<h4>Episodes</h4>${max>1?`<div class="seg sc2" style="margin-bottom:10px">${Array.from({length:max},(_,i)=>`<button data-season="${i+1}" aria-pressed="${i+1===n}">Season ${i+1}</button>`).join('')}</div>`:''}<div class="eps"><p class="note">Loading episodes…</p></div>${ps.length?'<p class="note">Tap a check to mark everything up to that episode as watched.</p>':''}`;
+  try{
+    const eps=await getSeason(c.id,n);const el=box.querySelector('.eps');if(!el||epSeason.n!==n||openId!==sh.id)return;
+    el.innerHTML=eps.map(e=>{const aired=e.d&&e.d<=t,w=ps.length>0&&ps.every(p=>seenEp(sh,p,n,e.e)),st=img(e.still,'w300');
+      return `<div class="ep${w?' seen':''}">${st?`<img src="${st}" alt="" loading="lazy">`:'<span class="ph"></span>'}<div><b>E${e.e} · ${esc(e.n||'Episode '+e.e)}</b><small>${e.d?esc(fmt(e.d)+', '+e.d.slice(0,4)):'Date TBA'}${e.rt?' · '+e.rt+' min':''}</small>${e.ov?`<p>${esc(e.ov)}</p>`:''}</div>${aired&&ps.length?`<button class="epc" data-epw="${n}:${e.e}" aria-pressed="${w}" aria-label="${w?'Watched — tap to unmark':'Mark watched'}: episode ${e.e}">${CHK}</button>`:`<span class="soon">${e.d?esc(when(days(e.d))):'TBA'}</span>`}</div>`}).join('')||'<p class="note">No episode details yet.</p>';
+  }catch(err){const el=box.querySelector('.eps');if(el)el.innerHTML='<p class="note">Couldn’t load episodes right now.</p>'}
+}
+let sTimer;
+function addSheet(){
+  openSheet(`<div class="plain"><button class="x" data-close aria-label="Close" style="background:var(--card);color:var(--ink)">×</button><h3 style="font-size:22px">Add a show</h3><p class="note">Search, tap the poster, done.</p>
+  <label class="f" for="aW">Who’s watching</label><select class="t" id="aW"><option value="both" ${me==='both'?'selected':''}>Both of us</option><option value="katie" ${me==='katie'?'selected':''}>Katie</option><option value="sean" ${me==='sean'?'selected':''}>Sean</option></select>
+  <label class="f" for="aS">Status</label><select class="t" id="aS"><option value="queue">Up next</option><option value="watching">Watching now</option><option value="done">Already finished</option></select>
+  <label class="f" for="aT">Show or movie</label><input class="t" id="aT" autocomplete="off" placeholder="${cfg.tm?'Start typing a title':'Title'}">
+  <div class="res" id="aRes"></div>
+  ${cfg.tm?'':'<div class="acts"><button class="btn" data-addplain>Add it</button></div>'}</div>`);
+  setTimeout(()=>$('#aT')?.focus(),60);
+}
+let searchPool=[];
+async function search(qv,box,mode){
+  if(!cfg.tm||qv.trim().length<2){box.innerHTML='';return}
+  try{const r=await tmdb('search/multi',{query:qv,include_adult:'false'});
+    searchPool=(r.results||[]).filter(x=>x.media_type==='tv'||x.media_type==='movie').slice(0,8);
+    box.innerHTML=searchPool.map((x,i)=>`<button data-${mode}="${i}">${img(x.poster_path,'w92')?`<img src="${img(x.poster_path,'w92')}" alt="">`:'<span class="ph"></span>'}<span><b>${esc(x.name||x.title)}</b><br><small>${esc(x.media_type==='tv'?'Series':'Movie')}${(x.first_air_date||x.release_date)?' · '+esc((x.first_air_date||x.release_date).slice(0,4)):''}</small></span></button>`).join('')||'<p class="note">No matches.</p>';
+  }catch(e){box.innerHTML='<p class="note">Search isn’t working — check your TMDB key in Settings.</p>'}
+}
+async function addFromTm(x,who,st0,extra={}){
+  const t=x.name||x.title||x.t,type=x.media_type||x.type||'tv';
+  let id=slug(t);if(shows.some(s=>s.id===id)){const ex=tmc[id];if(ex&&ex.id===x.id){toast('Already on your list');return}id=slug(t+'-'+(x.id))}
+  const st={};(who==='both'?['katie','sean']:[who]).forEach(p=>st[p]=st0);
+  let det=null;try{det=await details(x.id,type)}catch(e){}
+  const plat=det&&det.prov?(PLAT.find(p=>det.prov.toLowerCase().includes(p.toLowerCase().replace('+','')))||'Other'):'Other';
+  const ok=await put(id,'show',{t,p:plat,k:type==='movie'?'Movie':'Show',who,st,ep:{},added:today(),...extra});
+  if(ok&&det)await put('tm:'+id,'tm',det);
+  if(ok){toast(t+' added!');const r=$('#addBtn').getBoundingClientRect();confetti(r.left+29,r.top+29)}
+}
+
+/* ---------- settings ---------- */
+function setupSheet(firstRun){
+  const link=cfg.sb?location.origin+location.pathname+'#setup='+btoa(unescape(encodeURIComponent(JSON.stringify(cfg)))):'';
+  openSheet(`<div class="plain"><button class="x" data-close aria-label="Close" style="background:var(--card);color:var(--ink)">×</button><h3 style="font-size:22px">${firstRun?'Let’s set up your couch':'Settings'}</h3>
+  <p class="note">These connect the app to your shared list and to TMDB. They’re saved on this device only.</p>
+  <label class="f" for="cSb">Supabase project URL</label><input class="t" id="cSb" placeholder="https://xxxx.supabase.co" value="${esc(cfg.sb||'')}" autocomplete="off" autocapitalize="off">
+  <label class="f" for="cKey">Supabase anon (public) key</label><input class="t" id="cKey" value="${esc(cfg.key||'')}" autocomplete="off" autocapitalize="off">
+  <label class="f" for="cTm">TMDB API key or Read Access Token</label><input class="t" id="cTm" value="${esc(cfg.tm||'')}" autocomplete="off" autocapitalize="off">
+  <div class="acts"><button class="btn" data-savecfg>Save & connect</button></div>
+  ${cfg.sb?`<div class="row" style="margin-top:18px"><h4>Set up Sean’s phone in one tap</h4><p class="note" style="margin-top:0">Send him this link. Opening it fills in these settings on his device. It contains your keys, so only share it with Sean.</p><input class="t" readonly value="${esc(link)}" id="cLink"><div class="acts"><button class="btn sun" data-copylink>Copy link</button></div></div>
+  <div class="row"><h4>Starter list</h4><p class="note" style="margin-top:0">Imports the ${SEED.filter(r=>r.kind==='show').length} shows from your Notion Watchlist (skips any already here).</p><div class="acts"><button class="btn alt" data-import>Import starter list</button></div></div>
+  <div class="row"><h4>Phone alerts</h4>
+    <p class="note" style="margin-top:0">A ping when a new episode or season drops, or a premiere date is announced — every morning around 8:30.</p>
+    ${isIOS()&&!standalone()?'<p class="note" style="color:#fff">On iPad and iPhone, alerts only work from the Home Screen icon: tap Share → Add to Home Screen, then open the app from that icon and come back here.</p>':''}
+    <p class="note">${metas['meta:vapid']?'Server setup: done.':'Server setup: not done yet — see the steps below first.'} ${LS.get('c2-push-who',null)?'This device gets '+esc(P[LS.get('c2-push-who')]?.n||'')+'’s alerts.':''}</p>
+    <div class="acts"><button class="btn" data-pushon>Turn on alerts on this device</button><button class="btn alt" data-pushtest>Send a test</button></div>
+    <details class="setup"${metas['meta:vapid']?'':' open'}><summary>One-time server setup (about 10 minutes)</summary>
+      <div class="stp"><b>1. Make your alert keys</b><span class="note">Creates a private key pair for your household.</span><div class="acts" style="margin-top:8px"><button class="btn alt" data-mkkeys>${metas['meta:vapid']?'Make new keys':'Make keys'}</button></div><div id="keysBox"></div></div>
+      <div class="stp"><b>2. Add three secrets in Supabase</b><span class="note">Supabase → Edge Functions → Secrets (or Project Settings → Edge Functions). Add VAPID_PUBLIC and VAPID_PRIVATE from step 1, and TMDB_TOKEN:</span><div class="acts" style="margin-top:8px"><button class="btn alt" data-copytm>Copy my TMDB key</button></div></div>
+      <div class="stp"><b>3. Create the alert function</b><span class="note">Supabase → Edge Functions → Deploy a new function → Via editor. Name it <b style="display:inline">couch-alerts</b>, replace everything in the editor with this code, and deploy.</span><div class="acts" style="margin-top:8px"><button class="btn alt" data-copyfn>Copy function code</button></div></div>
+      <div class="stp"><b>4. Schedule it every morning</b><span class="note">Supabase → SQL Editor → New query → paste → Run.</span><div class="acts" style="margin-top:8px"><button class="btn alt" data-copysql>Copy schedule code</button></div></div>
+      <div class="stp"><b>5. Turn on alerts</b><span class="note">Tap “Turn on alerts on this device” above, then “Send a test”. Do this on each phone and iPad.</span></div>
+    </details>
+    <div id="copyBox"></div></div>
+  <div class="row"><h4>Backup</h4><div class="acts" style="margin-top:0"><button class="btn alt" data-backup>Copy a backup of everything</button><button class="btn alt" data-refresh>Refresh all show info</button></div></div>`:''}
+  <p class="attr">This product uses the TMDB API but is not endorsed or certified by TMDB.</p></div>`);
+}
+const SEED=(()=>{try{return JSON.parse(document.getElementById('seed').textContent)}catch(e){return []}})();
+async function importSeed(btn){
+  const have=new Set(rows.keys()),todo=SEED.filter(r=>!have.has(r.id));
+  if(!todo.length){toast('Everything’s already imported');return}
+  btn.disabled=true;btn.textContent='Importing…';
+  try{await putMany(todo);toast(todo.filter(r=>r.kind==='show').length+' shows imported!');confetti(innerWidth/2,innerHeight/2,80);closeSheet();await load(true);refreshTm()}
+  catch(e){toast('Import failed: '+e.message.slice(0,60));btn.disabled=false;btn.textContent='Import starter list'}
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;
+  const d=t.dataset;
+  if(t.closest('#picker')&&d.me){me=d.me;LS.set('c2-me',me);tmRecs=null;mfy=null;$('#picker').hidden=true;render();if(tab==='picks')loadPicks();return}
+  if(t.id==='meBtn'){$('#picker').hidden=false;return}
+  if(t.id==='setBtn'){setupSheet(false);return}
+  if(t.id==='addBtn'){addSheet();return}
+  if(t.id==='icsAll'){const {up}=allDrops();download('couch-for-two-drops.ics',ics(up.filter(n=>days(n.d)<=180)));toast('Opening your calendar…');return}
+  if(d.tab){tab=d.tab;$('#view').innerHTML='';render();scrollTo(0,0);if(tab==='drops')setTimeout(markSeen,1500);if(tab==='picks')loadPicks();return}
+  if(d.tabGo){tab=d.tabGo;$('#view').innerHTML='';render();scrollTo(0,0);if(tab==='picks')loadPicks();return}
+  if(d.tick){e.stopPropagation();tick(d.tick,t);return}
+  if(d.open){showSheet(d.open);return}
+  if(d.mfyre!==undefined){mfy=null;render();loadMfy(true);return}
+  if(d.mfyadd!==undefined||d.mfypool!==undefined){const x=mfy&&mfy.list[+(d.mfyadd??d.mfypool)];if(!x)return;t.disabled=true;
+    await addFromTm(x,me==='both'?'both':me,d.mfyadd!==undefined?'queue':'pool',{note:(x.why||[]).join(' · '),...(x.d?{nx:{d:x.d,l:x.dl,at:today()}}:{})});
+    mfy.list=mfy.list.filter(y=>y.id!==x.id);LS.set('c2-mfy-'+me+'-'+today(),mfy);render();return}
+  if(d.mfynope!==undefined){const x=mfy&&mfy.list[+d.mfynope];if(!x)return;const cur=metas['meta:taste']||{};const nope={...(cur.nope||{})};nope[x.id]={t:x.t,g:x.g,who:me,at:today()};
+    const keys=Object.keys(nope);if(keys.length>200)keys.sort((a,b)=>nope[a].at<nope[b].at?-1:1).slice(0,keys.length-200).forEach(k=>delete nope[k]);
+    await put('meta:taste','meta',{...cur,nope});mfy.list=mfy.list.filter(y=>y.id!==x.id);LS.set('c2-mfy-'+me+'-'+today(),mfy);toast('Got it — fewer like '+x.t);render();return}
+  if(d.mood){mood=d.mood;const sec=$('#moodSec');if(sec){sec.outerHTML=moodSection(shows.filter(mine))}return}
+  if(d.filt){filt=d.filt;document.querySelectorAll('[data-filt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filt===filt));fillLib();return}
+  if(d.close!==undefined){closeSheet();return}
+  if(d.savecfg!==undefined){cfg={sb:$('#cSb').value.trim(),key:$('#cKey').value.trim(),tm:$('#cTm').value.trim()};LS.set('c2-cfg',cfg);closeSheet();loaded=false;lastSig='';$('#heroCard').innerHTML='<div class="empty">Connecting…</div>';trending=null;tmRecs=null;await load(true);if(loaded)toast('Connected!');return}
+  if(d.copylink!==undefined){try{await navigator.clipboard.writeText($('#cLink').value);toast('Link copied — text it to Sean')}catch(err){$('#cLink').select();toast('Select the link and copy it')}return}
+  if(d.import!==undefined){importSeed(t);return}
+  if(d.backup!==undefined){try{await navigator.clipboard.writeText(JSON.stringify([...rows.values()]));toast('Backup copied — paste it into a note')}catch(err){toast('Couldn’t copy')}return}
+  if(d.refresh!==undefined){for(const k in tmc)if(tmc[k])tmc[k].at='2000-01-01';closeSheet();toast('Refreshing show info…');refreshTm();return}
+  if(d.addplain!==undefined){const ti=$('#aT').value.trim();if(!ti)return;const who=$('#aW').value,st={};(who==='both'?['katie','sean']:[who]).forEach(p=>st[p]=$('#aS').value);if(await put(slug(ti),'show',{t:ti,p:'Other',k:'Show',who,st,ep:{},added:today()})){closeSheet();toast(ti+' added!')}return}
+  if(d.pick!==undefined){const x=searchPool[+d.pick];if(!x)return;const who=$('#aW').value,s0=$('#aS').value;closeSheet();await addFromTm(x,who,s0);return}
+  if(d.addtm!==undefined){const x=(window.__pool||[])[+d.addtm];if(!x)return;t.disabled=true;await addFromTm(x,me==='both'?'both':me,'queue',{note:x.why||''});render();return}
+  if(d.addrec){const r=recs.find(x=>x.id===d.addrec);if(!r)return;const st={};(r.for==='both'?['katie','sean']:[r.for]).forEach(p=>st[p]='queue');const doc={t:r.t,p:r.p||'Other',k:'Show',who:r.for,st,ep:{},added:today(),note:r.why||''};if(r.d)doc.nx={d:r.d,l:r.l||'Premieres',at:today()};if(await put(slug(r.t),'show',doc)){await del(r.id);toast(r.t+' added!');refreshTm(slug(r.t))}return}
+  if(d.nope){try{await del(d.nope);toast('Got it — skipped')}catch(err){}return}
+  if(d.pushon!==undefined){pushOn();return}
+  if(d.pushtest!==undefined){pushTest();return}
+  if(d.mkkeys!==undefined){mkKeys(t);return}
+  if(d.copyfn!==undefined){copy(document.getElementById('fncode').textContent.trim(),'Function code copied');return}
+  if(d.copysql!==undefined){copy(scheduleSql(),'Schedule code copied');return}
+  if(d.copytm!==undefined){copy(cfg.tm||'','TMDB key copied');return}
+  if(d.copyk){copy(d.copyk,'Copied');return}
+  const sh=shows.find(s=>s.id===openId);if(!sh)return;
+  if(d.season){epSeason={id:sh.id,n:+d.season};renderEpisodes(sh);return}
+  if(d.epw){const [n,e]=d.epw.split(':').map(Number);const ps=people().filter(p=>whoList(sh).includes(p));if(!ps.length)return;
+    const was=ps.every(p=>seenEp(sh,p,n,e));const ep={...(sh.ep||{})},st={...(sh.st||{})};
+    ps.forEach(p=>{ep[p]=was?e-1:e;if(!st[p]||st[p]==='queue'||st[p]==='pool'||(was&&st[p]==='done'))st[p]='watching'});
+    if(!was){const r=t.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,18);ps.forEach(p=>bump(p))}
+    await saveShow(sh,{ep,st,s:n,lt:today()});showSheet(sh.id);return}
+  if(d.st){const [p,k]=d.st.split(':');const st={...(sh.st||{})};st[p]=k;await saveShow(sh,{st,lt:today()});if(k==='done'){const r=t.getBoundingClientRect();confetti(r.left+r.width/2,r.top,40)}}
+  else if(d.ep){const [p,n]=d.ep.split(':');const ep={...(sh.ep||{})};ep[p]=Math.max(0,(ep[p]||0)+Number(n));await saveShow(sh,{ep,lt:today()})}
+  else if(d.rt){const [p,k]=d.rt.split(':');const rt={...(sh.rt||{})};rt[p]=rt[p]===k?null:k;await saveShow(sh,{rt});tmRecs=null}
+  else if(d.join){const st={...(sh.st||{})};st[d.join]='queue';await saveShow(sh,{who:'both',st})}
+  else if(d.finish!==undefined){const ps=people().filter(p=>whoList(sh).includes(p));const st={...(sh.st||{})};ps.forEach(p=>st[p]='done');const r=t.getBoundingClientRect();confetti(r.left+r.width/2,r.top,70);toast('Wrapped! '+sh.t+' is done.');await saveShow(sh,{st,lt:today()})}
+  else if(d.together!==undefined){if(sh.who==='both'){const keep=me==='sean'?'sean':'katie';const st={};st[keep]=stOf(sh,keep)||'queue';await saveShow(sh,{who:keep,st})}else{const st={...(sh.st||{})};const base=st.katie||st.sean||'queue';st.katie=st.katie||base;st.sean=st.sean||base;await saveShow(sh,{who:'both',st})}}
+  else if(d.ics){const [dt,l]=d.ics.split('|');download(slug(sh.t)+'.ics',ics([{sh,d:dt,l}]));return}
+  else if(d.fix!==undefined){await search($('#fixQ').value,$('#fixRes'),'fixpick');return}
+  else if(d.fixpick!==undefined){const x=searchPool[+d.fixpick];if(!x)return;try{const det=await details(x.id,x.media_type);det.fixed=true;await put('tm:'+sh.id,'tm',det);toast('Updated to '+(x.name||x.title))}catch(err){toast('Couldn’t update')}}
+  else if(d.del!==undefined){if(!confirmDel){confirmDel=true;t.textContent='Tap again to remove';return}try{await del(sh.id);try{await del('tm:'+sh.id)}catch(e2){}toast('Removed '+sh.t);closeSheet()}catch(err){toast('Couldn’t remove')}return}
+  else return;
+  showSheet(sh.id);
+});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)closeSheet();if(e.key==='Enter'&&e.target.id==='fixQ'){e.preventDefault();search(e.target.value,$('#fixRes'),'fixpick')}});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'){q=e.target.value;fillLib()}
+  if(e.target.id==='aT'){clearTimeout(sTimer);const v=e.target.value;sTimer=setTimeout(()=>search(v,$('#aRes'),'pick'),300)}
+});
+document.addEventListener('change',e=>{
+  const sh=shows.find(s=>s.id===openId);if(!sh)return;
+  if(e.target.id==='nSeason')saveShow(sh,{s:Number(e.target.value)||null});
+  if(e.target.id==='nPlat')saveShow(sh,{p:e.target.value});
+  if(e.target.id==='nNote')saveShow(sh,{note:e.target.value.slice(0,600)});
+});
+
+/* ---------- alerts ---------- */
+const isIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const b64u=u8=>btoa(String.fromCharCode(...u8)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const fromB64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+async function copy(text,msg){try{await navigator.clipboard.writeText(text);toast(msg)}catch(e){const b=$('#copyBox');if(b){b.innerHTML='<p class="note">Select all and copy:</p><textarea class="t" readonly style="min-height:160px"></textarea>';const ta=b.querySelector('textarea');ta.value=text;ta.focus();ta.select()}else toast('Couldn’t copy')}}
+let keyArm=false;
+async function mkKeys(btn){
+  if(metas['meta:vapid']&&!keyArm){keyArm=true;btn.textContent='Tap again: devices will need to turn alerts on again';return}
+  keyArm=false;
+  try{const kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+    const pub=b64u(new Uint8Array(await crypto.subtle.exportKey('raw',kp.publicKey))),priv=(await crypto.subtle.exportKey('jwk',kp.privateKey)).d;
+    if(!await put('meta:vapid','meta',{pub,at:today()}))return;
+    $('#keysBox').innerHTML=`<p class="note">VAPID_PUBLIC</p><div class="keys">${esc(pub)}</div><button class="btn alt" style="min-height:40px" data-copyk="${esc(pub)}">Copy public key</button><p class="note">VAPID_PRIVATE — shown only now. Paste it into Supabase right away.</p><div class="keys">${esc(priv)}</div><button class="btn alt" style="min-height:40px" data-copyk="${esc(priv)}">Copy private key</button>`;
+  }catch(e){toast('Couldn’t make keys on this device')}
+}
+function scheduleSql(){
+  const base=String(cfg.sb||'').replace(/\/+$/,'');const hdr=JSON.stringify({'Content-Type':'application/json',Authorization:'Bearer '+cfg.key});
+  return ["create extension if not exists pg_cron;","create extension if not exists pg_net;","select cron.unschedule(jobid) from cron.job where jobname = 'couch-alerts';",
+    "select cron.schedule('couch-alerts', '31 14 * * *', $$ select net.http_post(url := '"+base+"/functions/v1/couch-alerts', headers := '"+hdr.replace(/'/g,"''")+"'::jsonb, body := '{}'::jsonb) $$);"].join('\n');
+}
+async function pushOn(){
+  if(me!=='katie'&&me!=='sean'){toast('First pick Katie or Sean (top right) — alerts go to one person');$('#picker').hidden=false;return}
+  if(isIOS()&&!standalone()){toast('Open the app from your Home Screen icon first');return}
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)){toast('This browser doesn’t support alerts');return}
+  const pub=metas['meta:vapid']&&metas['meta:vapid'].pub;if(!pub){toast('Do the one-time server setup first');return}
+  try{
+    const perm=await Notification.requestPermission();if(perm!=='granted'){toast('Alerts are blocked — allow them in Settings → Notifications');return}
+    const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+    if(sub&&LS.get('c2-push-key','')!==pub){await sub.unsubscribe();sub=null}
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:fromB64u(pub)});
+    const j=sub.toJSON();
+    if(await put('push:'+hash(j.endpoint).toString(36),'push',{who:me,sub:j,added:today(),dev:isIOS()?'iPhone/iPad':navigator.platform})){LS.set('c2-push-who',me);LS.set('c2-push-key',pub);LS.set('c2-push-ep',j.endpoint);toast('Alerts on for '+P[me].n+'!');setupSheet(false)}
+  }catch(e){toast('Couldn’t turn on alerts: '+String(e.message||e).slice(0,60))}
+}
+async function pushTest(){
+  const endpoint=LS.get('c2-push-ep','');if(!endpoint){toast('Turn on alerts on this device first');return}
+  try{const r=await fetch(String(cfg.sb).replace(/\/+$/,'')+'/functions/v1/couch-alerts',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+cfg.key,apikey:cfg.key},body:JSON.stringify({test:true,endpoint})});
+    const j=await r.json().catch(()=>({}));toast(r.ok&&j.sent?'Test sent — watch for it!':r.status===404?'The couch-alerts function isn’t set up yet (step 3)':'Test didn’t go through — check steps 2 and 3')}
+  catch(e){toast('Couldn’t reach the alert function')}
+}
+
+/* ---------- boot ---------- */
+(function fromLink(){const m=location.hash.match(/^#setup=(.+)$/);if(!m)return;try{const c=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(c.sb&&c.key){cfg={sb:c.sb,key:c.key,tm:c.tm||''};LS.set('c2-cfg',cfg)}}catch(e){}history.replaceState(null,'',location.pathname)})();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(location.hash==='#drops')tab='drops';
+if(!me)$('#picker').hidden=false;
+render();
+if(!cfg.sb||!cfg.key){$('#heroCard').innerHTML='<div class="empty">Almost there — add your keys in Settings to connect.</div>';setupSheet(true)}
+else{$('#sync').textContent='Connecting…';load(true)}
+setInterval(()=>{if(document.visibilityState==='visible')load()},20000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){load();if(loaded)refreshTm()}});
+}
+</script>
+</body>
+</html>
