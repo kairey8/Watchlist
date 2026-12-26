@@ -492,6 +492,9 @@ const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
 /* ---------- state ---------- */
 let cfg=LS.get('c2-cfg',{});
+/* Built-in connection: the project address and its publishable key (made to be shared). */
+const APP={sb:'https://eirppzxszistkcyiorxr.supabase.co',key:'sb_publishable_8CsEh6TVNetJfMEiN8iHNg_HHqqTp64'};
+if(!cfg.sb)cfg.sb=APP.sb;if(!cfg.key&&APP.key&&!APP.key.startsWith('__'))cfg.key=APP.key;
 let rows=new Map(),shows=[],recs=[],stats={},tmc={},metas={};
 let me=LS.get('c2-me',null),tab='home',filt='active',q='',openId=null,confirmDel=false,loaded=false,lastSig='';
 let tmRecs=null,trending=null;
